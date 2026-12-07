@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1317 Booking</title>
+<meta name="claude:search" content="Booking portal prototype for a spray tan studio. Clients pick a service, a day and an open time, then leave their name, phone and email; owners set working hours, services, buffers and connect a Google Calendar so busy times are blocked. Pale pink and black, minimal, like a studio appointment book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Poppins:wght@300;400;500;700&display=swap">
+<style>
+/* VOICE everyday booking tool for a small studio, calm and sure
+   IDEA the studio's appointment book: a pink card, black ink, times written in a column
+   PICTURE the live day strip and time grid themselves, large, at the top
+   COLOUR blush ground #ffedf8, paper white cards, ink #111 for text and the selected state, blush-deep for hover
+   TYPE Instrument Serif uppercase for titles (stand-in for Perandory Condensed), Poppins for the wordmark and text
+   LAYOUT laptop: one 760px column with a sticky summary on the right above 1000px; phone: one column, summary bar pinned to the bottom */
+:root{color-scheme:light;--blush:#ffedf8;--deep:#f8d6ea;--paper:#fff;--ink:#111;--muted:#5c4a55;--line:#e9c9dc;--glow:#b5784c;--on:#ffedf8;--serif:"Instrument Serif","Perandory Condensed","Times New Roman",serif;--sans:"Poppins","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--blush);color:var(--ink);font:300 16px/1.6 var(--sans);overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--ink)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.mark{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1}
+.mark b{font-weight:700;font-size:30px;letter-spacing:-.07em}
+.mark span{font-size:9px;letter-spacing:.42em;margin-top:4px;padding-left:.42em}
+.switch{font-size:13px;letter-spacing:.3em;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px) 120px;display:grid;gap:48px}
+@media(min-width:1000px){.wrap.book{grid-template-columns:minmax(0,1fr) 320px;align-items:start}}
+h1,h2{font-family:var(--serif);font-weight:400;text-transform:uppercase;line-height:1;margin:0;letter-spacing:-.005em}
+h1{font-size:clamp(44px,6vw,72px)}
+h2{font-size:30px;margin-bottom:16px;display:flex;gap:12px;align-items:baseline}
+h2 i{font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:.3em;color:var(--muted)}
+.lede{margin:12px 0 0;color:var(--muted);max-width:52ch}
+.step{margin-top:40px}
+.svc{display:grid;gap:0;border-top:1px solid var(--line)}
+.svc label{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.svc label:hover{background:color-mix(in srgb,var(--deep) 45%,transparent)}
+.svc input{margin:5px 0 0;accent-color:var(--ink);width:18px;height:18px}
+.svc strong{font-weight:500;display:block}
+.svc small{color:var(--muted);font-size:14px}
+.svc .p{text-align:right;white-space:nowrap;font-weight:500}
+.svc .p small{display:block;font-weight:300}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:9px 18px;cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--on)}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.day{flex:none;scroll-snap-align:start;width:76px;padding:12px 6px;border:1px solid var(--line);background:var(--paper);border-radius:2px;text-align:center;cursor:pointer;line-height:1.2}
+.day b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;margin:4px 0}
+.day small{display:block;font-size:12px;color:var(--muted)}
+.day:hover{border-color:var(--ink)}
+.day[aria-pressed=true]{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.day[aria-pressed=true] small{color:var(--on)}
+.day:disabled{opacity:.42;cursor:not-allowed;background:transparent}
+.dnav{display:flex;gap:8px;margin-top:8px}
+.dnav button{border:1px solid var(--line);background:var(--paper);width:44px;height:44px;cursor:pointer;border-radius:2px}
+.times{display:grid;gap:18px}
+.times h3{margin:0 0 8px;font-weight:400;font-size:13px;letter-spacing:.3em;color:var(--muted)}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.t{min-height:46px;border:1px solid var(--line);background:var(--paper);border-radius:2px;cursor:pointer;white-space:nowrap;font-weight:400}
+.t:hover{border-color:var(--ink)}
+.t[aria-pressed=true]{background:var(--ink);color:var(--on);border-color:var(--ink)}
+.empty{padding:20px;border:1px dashed var(--line);color:var(--muted);background:color-mix(in srgb,var(--paper) 50%,transparent)}
+form.det{display:grid;gap:14px;max-width:560px}
+.f{display:grid;gap:4px}
+.f label{font-size:14px;font-weight:500}
+.f input,.f textarea,.f select{font-size:16px;padding:12px 14px;border:1px solid var(--line);background:var(--paper);border-radius:2px;min-height:46px;width:100%}
+.f textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn{background:var(--ink);color:var(--on);border:0;border-radius:999px;padding:14px 28px;min-height:48px;cursor:pointer;font-weight:500;letter-spacing:.02em}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.ghost{background:transparent;border:1px solid var(--ink);color:var(--ink);border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer}
+.sum{background:var(--paper);padding:24px;display:grid;gap:12px;position:sticky;top:24px}
+.sum dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;font-size:15px}
+.sum dt{color:var(--muted)}
+.sum dd{margin:0;font-weight:500}
+.note{font-size:13px;color:var(--muted);margin:0}
+.bar{display:none}
+@media(max-width:999px){.sum{display:none}.bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:var(--on);padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));gap:12px;align-items:center;justify-content:space-between}.bar span{font-size:14px;line-height:1.3}.bar .btn{background:var(--on);color:var(--ink);padding:10px 20px;min-height:44px;flex:none}}
+.done{background:var(--paper);padding:clamp(24px,4vw,48px);display:grid;gap:16px}
+.done h1{font-size:clamp(40px,5vw,60px)}
+.done ul{margin:0;padding-left:18px;color:var(--muted)}
+.msg{padding:12px 16px;background:var(--paper);border:1px solid var(--line);font-size:14px}
+.msg.bad{border-color:var(--ink)}
+/* owner */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;padding:12px 14px;min-height:44px;cursor:pointer;font-size:14px;letter-spacing:.2em;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab[aria-selected=true]{border-color:var(--ink);font-weight:500}
+.panel{display:grid;gap:20px;margin-top:24px}
+.card{background:var(--paper);padding:20px;display:grid;gap:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.status{font-size:14px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-right:6px;vertical-align:1px}
+.dot.on{background:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:500;font-size:13px;color:var(--muted)}
+td input[type=time],td input[type=number],td input[type=text]{font-size:16px;padding:8px;border:1px solid var(--line);border-radius:2px;background:var(--paper);min-height:40px}
+td input[type=number]{width:84px}
+td input[type=time]{width:120px}
+.num{text-align:right;white-space:nowrap}
+.bk{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.bk .when b{display:block;font-family:var(--serif);font-size:28px;font-weight:400;line-height:1}
+.bk .when small{color:var(--muted);font-size:13px}
+.tag{font-size:12px;border:1px solid var(--line);padding:2px 8px;border-radius:999px;white-space:nowrap}
+@media(max-width:600px){.bk{grid-template-columns:72px minmax(0,1fr)}.bk .act{grid-column:1/-1}table{font-size:14px}th,td{padding:8px 4px}td input[type=time]{width:104px}}
+@media(prefers-reduced-motion:no-preference){.t,.day,.chip{transition:background .15s,color .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#book" aria-label="1317 spray tans, booking"><b>1317</b><span>spray tans</span></a>
+  <a class="switch" id="switch" href="#owner">owner view</a>
+</header>
+<main id="app"><div class="wrap"><p>Loading the appointment book…</p></div></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5,WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const fmtT=ms=>new Date(ms).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+const fmtD=ms=>new Date(ms).toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'});
+const midnight=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x.getTime()};
+const dayN=i=>{const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()+i);return x.getTime()};
+const atTime=(dayMs,hhmm)=>{const [h,m]=hhmm.split(':').map(Number);const d=new Date(dayMs);d.setHours(h,m,0,0);return d.getTime()};
+const localISO=ms=>{const d=new Date(ms),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:00`};
+const uid=()=>Math.random().toString(36).slice(2,10);
+const money=n=>'$'+Number(n||0).toFixed(0);
+
+const H=(a,b)=>[a,b];
+const defaults=()=>({v:1,rules:{interval:15,notice:120,horizon:21},
+ services:[
+  {id:'classic',name:'Classic tan',min:30,buffer:10,price:45,desc:'Rinse after 8 to 12 hours. The everyday glow.'},
+  {id:'express',name:'Express tan',min:30,buffer:10,price:55,desc:'Rinse in 2 to 4 hours; shorter rinse, lighter shade.'},
+  {id:'contour',name:'Contour tan',min:45,buffer:15,price:65,desc:'Hand-blended shading for definition. Great before events.'},
+  {id:'event',name:'Bridal and event trial',min:60,buffer:15,price:80,desc:'Shade consult plus a full trial tan, a week or two out.'}],
+ owners:[
+  {id:'o1',name:'Owner 1',on:true,hours:{0:null,1:null,2:H('10:00','18:00'),3:H('10:00','18:00'),4:H('12:00','20:00'),5:H('10:00','18:00'),6:H('09:00','15:00')},cal:{source:'sample',syncedAt:null,busy:[]}},
+  {id:'o2',name:'Owner 2',on:true,hours:{0:H('11:00','16:00'),1:H('12:00','19:00'),2:null,3:H('12:00','19:00'),4:H('12:00','20:00'),5:H('10:00','17:00'),6:H('09:00','15:00')},cal:{source:'sample',syncedAt:null,busy:[]}}]});
+
+// deterministic sample busy blocks, rebuilt each day so the demo always has something on the books
+function sampleBusy(owner,horizon){
+  let s=[...owner.id].reduce((a,c)=>a*31+c.charCodeAt(0),7)%2147483647||1;
+  const r=()=>(s=s*16807%2147483647)/2147483647, out=[];
+  for(let i=0;i<horizon;i++){const day=dayN(i),h=owner.hours[new Date(day).getDay()];if(!h)continue;
+    const a=atTime(day,h[0]),b=atTime(day,h[1]),n=Math.floor(r()*4);
+    for(let k=0;k<n;k++){const st=a+Math.floor(r()*((b-a)/9e5-4))*9e5;out.push([st,st+(r()<.5?30:45)*6e4])}}
+  return out;
+}
+
+let S=defaults(), bookings=[], db=null, mcp=null, mode='local', canWrite=true;
+let pick={svc:'classic',who:'any',day:null,time:null}, tab='bookings', flash='';
+
+function busyFor(o){return o.cal.source==='sample'?sampleBusy(o,S.rules.horizon):(o.cal.busy||[])}
+function slotsOn(dayMs,svc,who){
+  const out=new Map(), now=Date.now()+S.rules.notice*6e4, step=S.rules.interval*6e4, dur=svc.min*6e4, buf=svc.buffer*6e4;
+  for(const o of S.owners){ if(!o.on||(who!=='any'&&who!==o.id))continue;
+    const h=o.hours[new Date(dayMs).getDay()]; if(!h)continue;
+    const a=atTime(dayMs,h[0]),b=atTime(dayMs,h[1]);
+    const blocks=busyFor(o).concat(bookings.filter(x=>x.ownerId===o.id&&x.status!=='cancelled').map(x=>[x.start,x.end]));
+    for(let t=a;t+dur<=b;t+=step){ if(t<now)continue;
+      if(blocks.some(([s,e])=>t<e+buf&&t+dur+buf>s))continue;
+      if(!out.has(t))out.set(t,[]); out.get(t).push(o.id);} }
+  return [...out.entries()].sort((x,y)=>x[0]-y[0]);
+}
+const svcOf=id=>S.services.find(s=>s.id===id)||S.services[0];
+const ownerOf=id=>S.owners.find(o=>o.id===id);
+
+/* ---------- client view ---------- */
+function renderBook(){
+  const svc=svcOf(pick.svc);
+  const days=[...Array(S.rules.horizon)].map((_,i)=>{const d=dayN(i);return {d,n:slotsOn(d,svc,pick.who).length}});
+  if(pick.day===null||!days.find(x=>x.d===pick.day&&x.n)) pick.day=(days.find(x=>x.n)||{}).d??null;
+  const slots=pick.day!==null?slotsOn(pick.day,svc,pick.who):[];
+  if(pick.time&&!slots.find(s=>s[0]===pick.time))pick.time=null;
+  const groups=[['Morning',0,12],['Afternoon',12,17],['Evening',17,24]].map(([n,a,b])=>[n,slots.filter(([t])=>{const h=new Date(t).getHours();return h>=a&&h<b})]).filter(g=>g[1].length);
+  const ready=pick.time!==null;
+  $('#app').innerHTML=`<div class="wrap book"><div>
+   <h1>Book your tan</h1>
+   <p class="lede">Pick a tan, a day and a time. Open times come straight from the studio calendar, so what you see is really free.</p>
+   ${flash?`<p class="msg">${esc(flash)}</p>`:''}
+   <section class="step"><h2>Your tan <i>1 of 4</i></h2><div class="svc" role="radiogroup">
+    ${S.services.map(s=>`<label><input type="radio" name="svc" value="${esc(s.id)}" ${s.id===svc.id?'checked':''}><span><strong>${esc(s.name)}</strong><small>${esc(s.desc)}</small></span><span class="p">${money(s.price)}<small>${esc(s.min)} min</small></span></label>`).join('')}
+   </div></section>
+   ${S.owners.filter(o=>o.on).length>1?`<section class="step"><h2>With <i>optional</i></h2><div class="chips">
+    <button class="chip" data-who="any" aria-pressed="${pick.who==='any'}">First available</button>
+    ${S.owners.filter(o=>o.on).map(o=>`<button class="chip" data-who="${esc(o.id)}" aria-pressed="${pick.who===o.id}">${esc(o.name)}</button>`).join('')}
+   </div></section>`:''}
+   <section class="step"><h2>Day <i>2 of 4</i></h2><div class="days" id="days">
+    ${days.map(x=>{const d=new Date(x.d);return `<button class="day" data-day="${x.d}" aria-pressed="${x.d===pick.day}" ${x.n?'':'disabled'} aria-label="${esc(fmtD(x.d))}, ${x.n} open times"><small>${d.toLocaleDateString([], {weekday:'short'})}</small><b>${d.getDate()}</b><small>${x.n?x.n+' open':'full'}</small></button>`}).join('')}
+   </div><div class="dnav"><button id="dl" aria-label="Earlier days">&larr;</button><button id="dr" aria-label="Later days">&rarr;</button></div></section>
+   <section class="step"><h2>Time <i>3 of 4</i></h2>
+    ${pick.day===null?`<p class="empty">No open times in the next ${S.rules.horizon} days. Try another tan or ask the studio.</p>`:
+     `<p class="note" style="margin-bottom:14px">${esc(fmtD(pick.day))}</p><div class="times">${groups.map(([n,g])=>`<div><h3>${n.toLowerCase()}</h3><div class="tg">${g.map(([t])=>`<button class="t" data-t="${t}" aria-pressed="${t===pick.time}">${fmtT(t)}</button>`).join('')}</div></div>`).join('')}</div>`}
+   </section>
+   <section class="step" id="details"><h2>Your details <i>4 of 4</i></h2>
+    <form class="det" id="det" novalidate>
+     <div class="f"><label for="nm">Full name</label><input id="nm" name="name" autocomplete="name" required></div>
+     <div class="two"><div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel" required></div>
+     <div class="f"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required></div></div>
+     <div class="f"><label for="nt">Anything we should know? <span style="font-weight:300">(optional)</span></label><textarea id="nt" name="notes" placeholder="First tan, shade you're after, an event date"></textarea></div>
+     <p class="note" id="err" role="alert"></p>
+     <div><button class="btn" id="go" ${ready?'':'disabled'}>Confirm booking</button></div>
+     <p class="note">No payment now. You pay at the studio.</p>
+    </form></section>
+  </div>
+  <aside class="sum" aria-label="Your booking"><h2 style="margin:0;font-size:26px">Your booking</h2>${sumHTML(svc)}<button class="btn" id="go2" ${ready?'':'disabled'}>Go to details</button><p class="note">${esc(modeNote())}</p></aside>
+  </div>
+  <div class="bar"><span>${ready?`${esc(svc.name)}<br>${esc(new Date(pick.time).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}))}, ${fmtT(pick.time)}`:'Pick a time to continue'}</span><button class="btn" id="go3" ${ready?'':'disabled'}>Details</button></div>`;
+  const sel=$('.day[aria-pressed=true]'); if(sel) sel.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function sumHTML(svc){
+  const o=pick.time?ownerOf(assignOwner()):null;
+  return `<dl><dt>Tan</dt><dd>${esc(svc.name)}, ${money(svc.price)}</dd><dt>Length</dt><dd>${esc(svc.min)} min</dd>
+  <dt>Day</dt><dd>${pick.time?esc(fmtD(pick.time)):'Not picked'}</dd><dt>Time</dt><dd>${pick.time?fmtT(pick.time):'Not picked'}</dd>
+  ${o?`<dt>With</dt><dd>${esc(o.name)}</dd>`:''}</dl>`;
+}
+function assignOwner(){const s=slotsOn(midnight(pick.time),svcOf(pick.svc),pick.who).find(x=>x[0]===pick.time);return s?s[1][0]:null}
+function modeNote(){return mode==='db'?'Bookings save to the shared studio book.':'Preview mode: bookings stay in this browser.'}
+
+async function confirmBooking(){
+  if(pick.time===null||!$('#det'))return;
+  const f=$('#det'), v=Object.fromEntries(new FormData(f)), err=$('#err');
+  if(!v.name.trim()||!v.phone.trim()||!/^\S+@\S+\.\S+$/.test(v.email)){err.textContent='Add your name, phone and a valid email.';return}
+  if(mode==='db') await loadBookings();
+  const oid=assignOwner(); if(!oid){flash='That time was just taken. Pick another one.';pick.time=null;renderBook();return}
+  const svc=svcOf(pick.svc);
+  const b={id:uid(),serviceId:svc.id,service:svc.name,ownerId:oid,start:pick.time,end:pick.time+svc.min*6e4,name:v.name.trim().slice(0,80),phone:v.phone.trim().slice(0,40),email:v.email.trim().slice(0,120),notes:(v.notes||'').trim().slice(0,500),createdAt:Date.now(),status:'new'};
+  $('#go').disabled=true;
+  try{ await saveBooking(b) }catch(e){err.textContent='Could not save the booking. Try again.';$('#go').disabled=false;return}
+  bookings.push(b);
+  const o=ownerOf(oid);
+  $('#app').innerHTML=`<div class="wrap"><div class="done"><h1>You're booked</h1>
+   <p style="margin:0;font-size:18px">${esc(svc.name)} with ${esc(o?o.name:'the studio')}<br><strong style="font-weight:500">${esc(fmtD(b.start))}, ${fmtT(b.start)}</strong></p>
+   <p class="note">We'll text ${esc(b.phone)} if anything changes.</p>
+   <h2 style="font-size:24px;margin:8px 0 0">Before you come in</h2>
+   <ul><li>Shave or wax at least 24 hours before.</li><li>Exfoliate the day before; skip lotion, deodorant and makeup on the day.</li><li>Wear loose, dark clothes and bring flip-flops.</li></ul>
+   <div class="row"><button class="ghost" id="again">Book another</button></div></div></div>`;
+  pick.time=null; flash='';
+}
+
+/* ---------- owner view ---------- */
+function renderOwner(){
+  const T=[['bookings','bookings'],['calendars','calendars'],['hours','hours'],['services','services'],['rules','rules']];
+  $('#app').innerHTML=`<div class="wrap"><div><h1>Studio settings</h1>
+  <p class="lede">Connect each owner's Google Calendar, set hours and services, and see who's booked. Changes save as you go.</p>
+  ${flash?`<p class="msg" style="margin-top:16px">${esc(flash)}</p>`:''}
+  ${canWrite?'':'<p class="msg bad" style="margin-top:16px">You can view these settings but not change them.</p>'}
+  <div class="tabs" role="tablist" style="margin-top:28px">${T.map(([k,l])=>`<button class="tab" role="tab" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join('')}</div>
+  <div class="panel">${({bookings:pBookings,calendars:pCals,hours:pHours,services:pSvcs,rules:pRules})[tab]()}</div>
+  <p class="note" style="margin-top:24px">${esc(modeNote())}</p></div></div>`;
+}
+function pBookings(){
+  const up=bookings.filter(b=>b.end>Date.now()-DAY).sort((a,b)=>a.start-b.start);
+  if(!up.length)return `<p class="empty">No bookings yet. Make a test one from the client view.</p>`;
+  return `<div>${up.map(b=>{const o=ownerOf(b.ownerId);return `<div class="bk"><div class="when"><b>${fmtT(b.start)}</b><small>${esc(new Date(b.start).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}))}</small></div>
+   <div><strong style="font-weight:500">${esc(b.name)}</strong> · ${esc(b.service)} · ${esc(o?o.name:'')}<br><span class="status">${esc(b.phone)} · ${esc(b.email)}</span>${b.notes?`<br><span class="status">${esc(b.notes)}</span>`:''}</div>
+   <div class="act row">${b.status==='cancelled'?'<span class="tag">cancelled</span>':b.status==='on-calendar'?'<span class="tag">on calendar</span>':`<button class="ghost" data-addcal="${esc(b.id)}">Add to my calendar</button>`}
+   ${b.status!=='cancelled'?`<button class="ghost" data-cancel="${esc(b.id)}">Cancel</button>`:''}</div></div>`}).join('')}</div>
+   <p class="note">Add to my calendar writes the booking to the Google Calendar of whoever is signed in here. In the live site this happens on its own the moment a client books.</p>`;
+}
+function pCals(){
+  return S.owners.map((o,i)=>{const n=busyFor(o).filter(b=>b[1]>Date.now()).length;
+   const st=o.cal.source==='google'?`<span class="dot on"></span>Google Calendar, synced ${o.cal.syncedAt?esc(new Date(o.cal.syncedAt).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'})):''} · ${n} busy blocks ahead`:`<span class="dot"></span>Sample calendar · ${n} made-up busy blocks`;
+   return `<div class="card"><div class="row" style="justify-content:space-between"><div class="f" style="flex:1 1 220px"><label for="on${i}">Owner name</label><input id="on${i}" data-oname="${i}" value="${esc(o.name)}"></div>
+   <label class="row" style="font-size:14px"><input type="checkbox" data-oon="${i}" ${o.on?'checked':''} style="width:18px;height:18px;accent-color:#111"> Taking bookings</label></div>
+   <div class="status">${st}</div>
+   <div class="row"><button class="btn" data-sync="${i}">${o.cal.source==='google'?'Sync again':'Connect Google Calendar'}</button><button class="ghost" data-sample="${i}">Use sample calendar</button>${S.owners.length>1?`<button class="ghost" data-odel="${i}">Remove</button>`:''}</div></div>`}).join('')+
+   `<div class="row"><button class="ghost" id="oadd">Add owner</button></div>
+   <p class="note">Connect reads the busy times on the Google Calendar of whoever is signed in to Claude right now, for the next ${S.rules.horizon} days. Only start and end times are kept, never titles or guests. Each owner should press it from their own account.</p>`;
+}
+function pHours(){
+  return `<div class="scroll"><table><thead><tr><th>Day</th>${S.owners.map(o=>`<th>${esc(o.name)}</th>`).join('')}</tr></thead><tbody>
+  ${[1,2,3,4,5,6,0].map(d=>`<tr><td>${WD[d]}</td>${S.owners.map((o,i)=>{const h=o.hours[d];return `<td><div class="row" style="gap:6px;flex-wrap:nowrap"><input type="checkbox" aria-label="${esc(o.name)} works ${WD[d]}" data-hon="${i}:${d}" ${h?'checked':''} style="width:18px;height:18px;accent-color:#111">${h?`<input type="time" aria-label="Start" data-hs="${i}:${d}" value="${esc(h[0])}" step="900"><input type="time" aria-label="End" data-he="${i}:${d}" value="${esc(h[1])}" step="900">`:'<span class="status">off</span>'}</div></td>`}).join('')}</tr>`).join('')}
+  </tbody></table></div>`;
+}
+function pSvcs(){
+  return `<div class="scroll"><table><thead><tr><th>Service</th><th class="num">Minutes</th><th class="num">Buffer</th><th class="num">Price $</th><th></th></tr></thead><tbody>
+  ${S.services.map((s,i)=>`<tr><td><input type="text" data-sn="${i}" value="${esc(s.name)}" aria-label="Service name" style="width:100%;min-width:160px"><br><input type="text" data-sd="${i}" value="${esc(s.desc)}" aria-label="Description" style="width:100%;min-width:160px;margin-top:6px;font-size:14px"></td>
+  <td class="num"><input type="number" min="5" step="5" data-sm="${i}" value="${esc(s.min)}" aria-label="Minutes"></td><td class="num"><input type="number" min="0" step="5" data-sb="${i}" value="${esc(s.buffer)}" aria-label="Buffer minutes"></td><td class="num"><input type="number" min="0" step="1" data-sp="${i}" value="${esc(s.price)}" aria-label="Price"></td>
+  <td>${S.services.length>1?`<button class="ghost" data-sdel="${i}" aria-label="Remove ${esc(s.name)}">Remove</button>`:''}</td></tr>`).join('')}
+  </tbody></table></div><div class="row"><button class="ghost" id="sadd">Add service</button></div>
+  <p class="note">Buffer is clean-up time kept free before and after each appointment.</p>`;
+}
+function pRules(){
+  const R=S.rules;
+  return `<div class="card" style="max-width:560px"><div class="f"><label for="ri">Start times every</label><select id="ri" data-rule="interval">${[10,15,20,30,60].map(n=>`<option value="${n}" ${R.interval===n?'selected':''}>${n} minutes</option>`).join('')}</select></div>
+  <div class="f"><label for="rn">Earliest booking (hours from now)</label><input id="rn" type="number" min="0" max="72" data-rule="notice" value="${R.notice/60}"></div>
+  <div class="f"><label for="rh">How far ahead clients can book (days)</label><input id="rh" type="number" min="7" max="60" data-rule="horizon" value="${R.horizon}"></div>
+  <button class="ghost" id="reset">Reset everything to the sample setup</button></div>`;
+}
+
+/* ---------- storage ---------- */
+let saveT=null;
+function queueSave(){clearTimeout(saveT);saveT=setTimeout(saveConfig,600)}
+async function saveConfig(){
+  const body=JSON.parse(JSON.stringify(S));
+  if(mode==='db'){try{await db.doc('portal/config').set(body)}catch(e){if(e&&e.code==='invalid_argument'){canWrite=false;render()}}}
+  else{try{localStorage.setItem('1317cfg',JSON.stringify(body))}catch(e){}}
+}
+async function saveBooking(b){
+  if(mode==='db'){await db.collection('bookings').doc(b.id).set(b)}
+  else{try{localStorage.setItem('1317bk',JSON.stringify(bookings.concat(b)))}catch(e){}}
+}
+async function patchBooking(b){
+  if(mode==='db'){await db.collection('bookings').doc(b.id).set(b)}
+  else{try{localStorage.setItem('1317bk',JSON.stringify(bookings))}catch(e){}}
+}
+async function loadBookings(){
+  try{const q=await db.collection('bookings').orderBy('start').limit(500).get();bookings=q.docs.map(d=>d.data()).filter(x=>x&&typeof x.start==='number')}catch(e){}
+}
+function clean(c){
+  if(!c||!Array.isArray(c.services)||!Array.isArray(c.owners)||!c.rules)return null;
+  c.rules.interval=Number(c.rules.interval)||15;c.rules.notice=Number(c.rules.notice)||0;c.rules.horizon=Math.min(60,Math.max(7,Number(c.rules.horizon)||21));
+  c.services.forEach(s=>{s.min=Number(s.min)||30;s.buffer=Number(s.buffer)||0;s.price=Number(s.price)||0;s.id=String(s.id)});
+  c.owners.forEach(o=>{o.id=String(o.id);o.cal=o.cal||{source:'sample',busy:[]};o.cal.busy=(o.cal.busy||[]).filter(b=>Array.isArray(b)&&b.length===2).map(b=>[Number(b[0]),Number(b[1])])});
+  return c;
+}
+
+/* ---------- Google Calendar via the viewer's connector ---------- */
+async function syncOwner(i){
+  const o=S.owners[i];
+  if(!mcp){flash='Google Calendar is not available in this view. Open the page on claude.ai with the Google Calendar connector added.';render();return}
+  flash='Reading Google Calendar…';render();
+  const start=Date.now(), end=dayN(S.rules.horizon), busy=[];
+  try{
+    let token, pages=0;
+    do{
+      const inp={startTime:localISO(start),endTime:localISO(end),pageSize:250,orderBy:'startTime'}; if(token)inp.pageToken=token;
+      const r=await mcp.callTool('Google Calendar','list_events',inp,{cache:false});
+      const p=r&&r.payload||{}; const ev=Array.isArray(p.events)?p.events:Array.isArray(p.items)?p.items:[];
+      for(const e of ev){
+        if(!e||e.status==='cancelled'||e.transparency==='transparent')continue;
+        if(Array.isArray(e.attendees)&&e.attendees.some(a=>a&&a.self&&a.responseStatus==='declined'))continue;
+        const s=e.start||{},f=e.end||{};
+        const toMs=x=>x.dateTime?Date.parse(x.dateTime):x.date?(()=>{const [y,m,d]=String(x.date).split('-').map(Number);return new Date(y,m-1,d).getTime()})():NaN;
+        const a=toMs(s),b=toMs(f); if(isFinite(a)&&isFinite(b)&&b>a)busy.push([a,b]);
+      }
+      token=p.nextPageToken; pages++;
+    }while(token&&pages<6);
+    o.cal={source:'google',syncedAt:Date.now(),busy};
+    flash=`${o.name}'s calendar is connected: ${busy.length} busy blocks in the next ${S.rules.horizon} days.`;
+    await saveConfig();
+  }catch(e){
+    const c=e&&e.code;
+    flash=c==='server_not_connected'?'Add the Google Calendar connector in claude.ai Settings, Connectors, then try again.':
+      c==='needs_reauth'?'Reconnect Google Calendar in claude.ai Settings, Connectors, then try again.':
+      c==='not_in_manifest'||c==='approval_required'?'Google Calendar access was not allowed for this page. Press Connect again and choose Allow.':
+      c==='selection_required'?'Choose which Google Calendar connector to use when Claude asks, then try again.':
+      'Google Calendar did not answer. Try again in a moment.';
+  }
+  render();
+}
+async function addToCal(id){
+  const b=bookings.find(x=>x.id===id); if(!b)return;
+  if(!mcp){flash='Google Calendar is not available in this view.';render();return}
+  try{
+    await mcp.callTool('Google Calendar','create_event',{summary:`${b.service}: ${b.name}`,startTime:localISO(b.start),endTime:localISO(b.end),description:`Phone: ${b.phone}\nEmail: ${b.email}${b.notes?'\nNotes: '+b.notes:''}\nBooked online.`},{cache:false});
+    b.status='on-calendar'; await patchBooking(b); flash=`${b.name}'s booking is on your Google Calendar.`;
+  }catch(e){flash=e&&e.code==='approval_required'?'Calendar access needs your approval. Press the button again and choose Allow.':'Could not add it to the calendar. Check Google Calendar before trying again, in case it went through.'}
+  render();
+}
+
+/* ---------- routing and events ---------- */
+function render(){const own=location.hash==='#owner';$('#switch').textContent=own?'client view':'owner view';$('#switch').href=own?'#book':'#owner';own?renderOwner():renderBook()}
+window.addEventListener('hashchange',()=>{flash='';render();window.scrollTo(0,0)});
+document.addEventListener('change',e=>{
+  const t=e.target,d=t.dataset;
+  if(t.name==='svc'){pick.svc=t.value;pick.time=null;flash='';renderBook();return}
+  if(!canWrite&&location.hash==='#owner'){render();return}
+  if(d.oname!==undefined){S.owners[+d.oname].name=t.value.trim().slice(0,40)||'Owner';queueSave();return}
+  if(d.oon!==undefined){S.owners[+d.oon].on=t.checked;queueSave();return}
+  if(d.hon!==undefined){const [i,day]=d.hon.split(':').map(Number);S.owners[i].hours[day]=t.checked?['10:00','18:00']:null;queueSave();render();return}
+  if(d.hs!==undefined||d.he!==undefined){const [i,day]=(d.hs||d.he).split(':').map(Number),h=S.owners[i].hours[day];if(!h||!/^\d\d:\d\d$/.test(t.value))return;const nh=[...h];nh[d.hs!==undefined?0:1]=t.value;if(nh[0]>=nh[1]){flash='End time must be after start time.';render();return}S.owners[i].hours[day]=nh;queueSave();return}
+  if(d.sn!==undefined){S.services[+d.sn].name=t.value.trim().slice(0,60)||'Service';queueSave();return}
+  if(d.sd!==undefined){S.services[+d.sd].desc=t.value.trim().slice(0,140);queueSave();return}
+  for(const [k,f] of [['sm','min'],['sb','buffer'],['sp','price']]) if(d[k]!==undefined){S.services[+d[k]][f]=Math.max(0,Number(t.value)||0);queueSave();return}
+  if(d.rule){let v=Number(t.value)||0;if(d.rule==='notice')v=Math.round(v*60);if(d.rule==='horizon')v=Math.min(60,Math.max(7,v));S.rules[d.rule]=v;queueSave();return}
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a'); if(!b)return; const d=b.dataset;
+  if(d.who){pick.who=d.who;pick.time=null;renderBook();return}
+  if(d.day){pick.day=+d.day;pick.time=null;renderBook();return}
+  if(d.t){pick.time=+d.t;flash='';renderBook();return}
+  if(b.id==='dl'||b.id==='dr'){const el=$('#days');el.scrollBy({left:(b.id==='dl'?-1:1)*el.clientWidth*.8,behavior:'smooth'});return}
+  if(b.id==='go2'||b.id==='go3'){$('#details').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#nm').focus(),400);return}
+  if(b.id==='go'){e.preventDefault();confirmBooking();return}
+  if(b.id==='again'){renderBook();window.scrollTo(0,0);return}
+  if(d.tab){tab=d.tab;flash='';renderOwner();return}
+  if(d.addcal){addToCal(d.addcal);return}
+  if(!canWrite&&location.hash==='#owner')return;
+  if(d.cancel){const x=bookings.find(y=>y.id===d.cancel);if(x){x.status='cancelled';patchBooking(x);flash=`Cancelled ${x.name}'s ${fmtT(x.start)}. Remove it from Google Calendar too if it's there.`;render()}return}
+  if(d.sync){syncOwner(+d.sync);return}
+  if(d.sample){S.owners[+d.sample].cal={source:'sample',syncedAt:null,busy:[]};queueSave();render();return}
+  if(d.odel){S.owners.splice(+d.odel,1);queueSave();render();return}
+  if(b.id==='oadd'){S.owners.push({id:'o'+uid(),name:'New owner',on:true,hours:{0:null,1:null,2:['10:00','18:00'],3:['10:00','18:00'],4:['10:00','18:00'],5:['10:00','18:00'],6:null},cal:{source:'sample',syncedAt:null,busy:[]}});queueSave();render();return}
+  if(d.sdel){S.services.splice(+d.sdel,1);queueSave();render();return}
+  if(b.id==='sadd'){S.services.push({id:'s'+uid(),name:'New service',min:30,buffer:10,price:50,desc:'Describe it in one line.'});queueSave();render();return}
+  if(b.id==='reset'){S=defaults();queueSave();flash='Back to the sample setup.';render();return}
+});
+document.addEventListener('submit',e=>{e.preventDefault();confirmBooking()});
+
+/* ---------- boot ---------- */
+try{const c=clean(JSON.parse(localStorage.getItem('1317cfg')||'null'));if(c)S=c;bookings=JSON.parse(localStorage.getItem('1317bk')||'[]').filter(x=>x&&typeof x.start==='number')}catch(e){}
+render();
+(async()=>{
+  try{ if(window.claude&&window.claude.use){
+    [mcp,db]=await Promise.all([window.claude.use('mcp').catch(()=>null),window.claude.use('db').catch(()=>null)]);
+    if(db){
+      const timer=setTimeout(()=>{if(mode!=='db'){flash='';render()}},10000);
+      try{
+        const snap=await db.doc('portal/config').get(); clearTimeout(timer);
+        mode='db';
+        const c=snap.exists?clean(snap.data()):null;
+        if(c)S=c; else { try{await db.doc('portal/config').set(JSON.parse(JSON.stringify(S)))}catch(e){canWrite=false} }
+        await loadBookings();
+        db.collection('bookings').onSnapshot(q=>{bookings=q.docs.map(d=>d.data()).filter(x=>x&&typeof x.start==='number');if(location.hash==='#owner')render()},()=>{});
+        render();
+      }catch(e){clearTimeout(timer)}
+    }
+    if(location.hash==='#owner')render();
+  }}catch(e){}
+})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1317 Spray Tans</title>
+<meta name="claude:search" content="Website for a spray tan studio: a home page with the 1317 wordmark, a menu of tans with prices, prep and aftercare timelines, frequently asked questions, visit details and a book now link. Pale pink and black, minimal and airy, like a boutique salon site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Poppins:wght@300;400;500;700&display=swap">
+<style>
+/* VOICE occasion: a small studio's own site, quiet and confident, a lot of air
+   IDEA the studio's printed menu card: pink stock, heavy black numerals, tracked lowercase, ruled rows
+   PICTURE a fan of three appointment cards (ink, paper, blush-deep), the front one filled in like a booking
+   COLOUR blush #ffedf8 everywhere, ink #111 type and the closing band, blush-deep fields, a bronze glow only in the shade swatches
+   TYPE Poppins 700 for the 1317 wordmark, Instrument Serif uppercase for headings (stand-in for Perandory Condensed), Poppins 300 text
+   LAYOUT laptop: wordmark and words left, cards right, then full-width ruled sections; phone: wordmark, cards, words, one column */
+:root{color-scheme:light;--blush:#ffedf8;--deep:#f8d6ea;--paper:#fff;--ink:#111;--muted:#5c4a55;--line:#e9c9dc;--glow:#b5784c;--on:#ffedf8;--serif:"Instrument Serif","Perandory Condensed","Times New Roman",serif;--sans:"Poppins","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--blush);color:var(--ink);font:300 16px/1.65 var(--sans);overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.in{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;text-transform:uppercase;line-height:1;margin:0;letter-spacing:-.005em;text-wrap:balance}
+h2{font-size:clamp(40px,5vw,60px)}
+h3{font-size:26px}
+p{margin:0}
+.sp{font-size:13px;letter-spacing:.42em;text-transform:lowercase}
+.muted{color:var(--muted)}
+/* nav */
+.nav{position:sticky;top:0;z-index:10;background:var(--blush);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.mark{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1}
+.mark b{font-weight:700;font-size:30px;letter-spacing:-.07em}
+.mark span{font-size:8.5px;letter-spacing:.44em;padding-left:.44em;margin-top:4px}
+.links{display:flex;gap:clamp(14px,2.4vw,32px);align-items:center}
+.links a{text-decoration:none;font-size:13px;letter-spacing:.32em;padding:12px 0}
+.links a:hover{text-decoration:underline;text-underline-offset:6px}
+.links .btn{letter-spacing:.02em;padding:10px 22px}.links .btn:hover{text-decoration:none}
+@media(max-width:879px){.links .hide{display:none}}
+@media(max-width:600px){.nav .in{min-height:64px}.links a:not(.btn){display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--on);text-decoration:none;border-radius:999px;padding:14px 30px;min-height:48px;font-weight:500;font-size:15px;letter-spacing:.02em;border:0;cursor:pointer}
+.btn:hover{background:#000}
+.btn.sm{padding:10px 22px;min-height:44px;font-size:14px}
+.btn.inv{background:var(--on);color:var(--ink)}
+.txt{font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding:12px 0 2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* hero */
+.hero{display:grid;gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,88px)}
+@media(min-width:880px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.lock{display:inline-flex;flex-direction:column;align-items:center;line-height:.82}
+.lock b{font-weight:700;font-size:clamp(112px,19vw,236px);letter-spacing:-.075em;margin-left:-.06em}
+.lock span{font-size:clamp(14px,1.9vw,23px);letter-spacing:.62em;padding-left:.62em;margin-top:.7em;line-height:1}
+.hero h1{font-size:clamp(34px,3.6vw,46px);margin-top:clamp(28px,4vw,48px);max-width:16ch}
+.hero p.l{margin-top:16px;max-width:46ch;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:28px}
+.pic{position:relative;aspect-ratio:4/5;max-height:620px;width:100%;justify-self:center}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.cards text{font-family:var(--sans);fill:var(--ink)}.cards .k{font-size:10px;font-weight:400;letter-spacing:.32em}.cards .t{font-family:var(--serif);font-size:30px;text-transform:uppercase}.cards .v{font-size:13px;font-weight:300}.cards .row line{stroke:var(--ink);stroke-width:.8}.cards .m{font-size:26px;font-weight:700;letter-spacing:-.07em}
+@media(max-width:879px){.hero{text-align:left}.pic{max-width:440px;order:-1;justify-self:start}.hero .words{order:-2}}
+/* facts strip */
+.strip{border-block:1px solid var(--line)}
+.strip .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.strip .in>div{padding-block:26px;display:flex;gap:14px;align-items:baseline}
+.strip b{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;white-space:nowrap}
+@media(max-width:600px){.strip .in>div{display:grid;grid-template-columns:4.4em minmax(0,1fr);padding-block:16px}.strip .in>div+div{border-top:1px solid var(--line)}.strip b{font-size:34px}}
+/* menu */
+.head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px)}
+@media(min-width:880px){.head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}}
+.menu{border-top:1px solid var(--ink)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.item h3{font-size:clamp(28px,3vw,36px)}
+.item .pr{font-family:var(--serif);font-size:clamp(28px,3vw,36px);white-space:nowrap;text-align:right}
+.item p{grid-column:1/-1;max-width:62ch;color:var(--muted)}
+.item .meta{grid-column:1/-1;font-size:13px;letter-spacing:.32em}
+.shades{display:grid;gap:20px;margin-top:40px;align-items:center}
+@media(min-width:700px){.shades{grid-template-columns:auto minmax(0,1fr)}}
+.sw{display:flex;gap:10px}
+.sw i{display:block;width:54px;height:54px;border-radius:50%;border:1px solid var(--line)}
+.fine{font-size:13px;color:var(--muted);margin-top:18px}
+/* about */
+.about{background:var(--paper)}
+.ab{display:grid;gap:clamp(32px,5vw,72px);align-items:center}
+@media(min-width:880px){.ab{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.big{font-family:var(--serif);text-transform:uppercase;font-size:clamp(84px,13vw,176px);line-height:.85;letter-spacing:-.01em}
+.big small{display:block;font-family:var(--sans);font-size:14px;letter-spacing:.42em;text-transform:lowercase;margin-bottom:12px}
+.ab p+p{margin-top:16px}
+.ab .lead{font-size:clamp(19px,2vw,23px);line-height:1.5;font-weight:300}
+/* prep */
+.cols{display:grid;gap:clamp(40px,6vw,96px)}
+@media(min-width:880px){.cols{grid-template-columns:1fr 1fr}}
+.tl{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:minmax(96px,30%) minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl b{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:22px;line-height:1.1}
+.tl strong{font-weight:500}
+/* faq */
+.faq{border-top:1px solid var(--ink);max-width:880px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:500;font-size:18px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--serif);font-size:32px;line-height:.7;font-weight:400}
+details[open] summary::after{content:"\2013"}
+details p{padding:0 0 24px;max-width:64ch;color:var(--muted)}
+/* visit */
+.vis{display:grid;gap:40px}
+@media(min-width:880px){.vis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vis h3{font-size:24px;margin-bottom:14px}
+.hrs{display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 28px}
+.hrs span:nth-child(even){white-space:nowrap}
+/* close */
+.close{background:var(--ink);color:var(--on)}
+.close .in{display:grid;gap:28px;justify-items:start}
+.close h2{font-size:clamp(56px,9vw,128px);line-height:.9}
+.foot{background:var(--ink);color:var(--on);border-top:1px solid #333}
+.foot .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;padding-block:32px;font-size:13px}
+.foot .mark b{font-size:26px}
+@media(max-width:600px){.links .hide{display:none}.nav .in{min-height:64px}.tl li{grid-template-columns:1fr;gap:4px}.item{grid-template-columns:1fr}.item .pr{text-align:left}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="mark" href="#top" aria-label="1317 spray tans, home"><b>1317</b><span>spray tans</span></a>
+  <nav class="links" aria-label="Main">
+    <a href="#menu">menu</a><a href="#prep" class="hide">prep</a><a href="#faq" class="hide">faq</a><a href="#visit">visit</a>
+    <a class="btn sm" href="book/">Book now</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<section class="in hero">
+  <div class="words">
+    <div class="lock" aria-label="1317 spray tans"><b>1317</b><span>spray tans</span></div>
+    <h1>A tan that looks like your own</h1>
+    <p class="l">Custom spray tans by appointment. Every tan is matched to your skin, blended by hand and done in about half an hour.</p>
+    <div class="cta"><a class="btn" href="book/">Book your tan</a><a class="txt" href="#menu">See the menu</a></div>
+  </div>
+  <div class="pic" aria-hidden="true">
+    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" class="cards">
+      <!-- back card: ink -->
+      <g transform="rotate(-14 200 460)">
+        <rect x="95" y="110" width="210" height="330" fill="var(--ink)"/>
+        <text class="k" x="0" y="0" fill="var(--on)" transform="translate(112 300) rotate(-90)">by appointment only</text>
+      </g>
+      <!-- middle card: paper -->
+      <g transform="rotate(-4 200 460)">
+        <rect x="95" y="110" width="210" height="330" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/>
+        <text class="k" x="112" y="140" fill="var(--muted)">no. 0001</text>
+        <g stroke="var(--line)" stroke-width="1"><line x1="118" y1="200" x2="282" y2="200"/><line x1="118" y1="238" x2="282" y2="238"/><line x1="118" y1="276" x2="282" y2="276"/><line x1="118" y1="314" x2="282" y2="314"/></g>
+      </g>
+      <!-- front card: blush-deep appointment card -->
+      <g transform="rotate(6 200 460)">
+        <rect x="95" y="110" width="210" height="330" fill="var(--deep)" stroke="var(--ink)" stroke-width="1.2"/>
+        <circle cx="200" cy="140" r="7" fill="var(--blush)" stroke="var(--ink)" stroke-width=".8"/>
+        <text class="k" x="200" y="180" text-anchor="middle">your appointment</text>
+        <text class="t" x="200" y="226" text-anchor="middle">Classic tan</text>
+        <g class="row"><text class="k" x="118" y="278">date</text><text class="v" x="282" y="278" text-anchor="end">sat 12.12</text><line x1="118" y1="288" x2="282" y2="288"/></g>
+        <g class="row"><text class="k" x="118" y="318">time</text><text class="v" x="282" y="318" text-anchor="end">10:30 am</text><line x1="118" y1="328" x2="282" y2="328"/></g>
+        <g class="row"><text class="k" x="118" y="358">shade</text><text class="v" x="282" y="358" text-anchor="end">matched</text><line x1="118" y1="368" x2="282" y2="368"/></g>
+        <text class="m" x="200" y="420" text-anchor="middle">1317</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<div class="strip"><div class="in">
+  <div><b>30</b><span>minutes, most tans</span></div>
+  <div><b>5–10</b><span>days of colour</span></div>
+  <div><b>1:1</b><span>shade matched in the room</span></div>
+</div></div>
+
+<section class="band" id="menu"><div class="in">
+  <div class="head"><h2>The menu</h2><p class="muted">Pick a tan when you book. Not sure which? Choose Classic and we'll adjust the depth in the room.</p></div>
+  <div class="menu">
+    <div class="item"><h3>Classic tan</h3><span class="pr">$45</span><p class="meta">30 min · rinse after 8–12 hours</p><p>The everyday glow. A full-body tan in the shade that suits you, developed overnight.</p></div>
+    <div class="item"><h3>Express tan</h3><span class="pr">$55</span><p class="meta">30 min · rinse in 2–4 hours</p><p>Same tan, faster rinse. Leave it on longer for a deeper colour; rinse early for a softer one.</p></div>
+    <div class="item"><h3>Contour tan</h3><span class="pr">$65</span><p class="meta">45 min · rinse after 8–12 hours</p><p>Hand-blended shading along the arms, legs and stomach for definition in photos.</p></div>
+    <div class="item"><h3>Bridal and event trial</h3><span class="pr">$80</span><p class="meta">60 min · book 1–2 weeks out</p><p>A shade consult and full trial tan, so the day-of tan is exactly what you want.</p></div>
+  </div>
+  <div class="shades">
+    <div class="sw" aria-hidden="true"><i style="background:#e9bf9c"></i><i style="background:#c99068"></i><i style="background:#a8714a"></i></div>
+    <p class="muted">Light, medium or deep: your shade is chosen with you before we start, from your skin tone and how long you want it to last.</p>
+  </div>
+  <p class="fine">Sample menu and prices, to be confirmed by 1317.</p>
+</div></section>
+
+<section class="band about" id="about"><div class="in ab">
+  <div class="big" aria-label="Since 2023"><small>since</small>2023</div>
+  <div>
+    <p class="lead">1317 is a small studio that does one thing: spray tans that look natural, even and like you, every time.</p>
+    <p class="muted">Appointments are one-on-one and unhurried. We talk through the shade, tan you in a clean private room, and send you home with simple aftercare so it develops evenly and fades softly.</p>
+    <p class="fine">Sample copy. Replace with the owners' own story and a photo of the studio.</p>
+  </div>
+</div></section>
+
+<section class="band" id="prep"><div class="in">
+  <div class="head"><h2>Before and after</h2><p class="muted">Most uneven tans come down to prep and the first day. Follow these and yours will last.</p></div>
+  <div class="cols">
+    <div><h3>Before your tan</h3><ol class="tl">
+      <li><b>24 hours before</b><span>Shave or wax. Fresh hair removal can leave dots in the colour.</span></li>
+      <li><b>The day before</b><span>Exfoliate everywhere with an oil-free scrub, especially knees, elbows and ankles.</span></li>
+      <li><b>On the day</b><span>Come with clean, dry skin: <strong>no lotion, deodorant, perfume or makeup</strong>.</span></li>
+      <li><b>What to wear</b><span>Loose, dark clothes and flip-flops. Bring a bra you don't mind getting tan on, or go without.</span></li>
+    </ol></div>
+    <div><h3>After your tan</h3><ol class="tl">
+      <li><b>Until you rinse</b><span>No water, sweat or tight clothes. Sleep in loose long sleeves on dark sheets.</span></li>
+      <li><b>First rinse</b><span>Lukewarm water only, no soap. The bronzer washing off is normal. Pat dry, don't rub.</span></li>
+      <li><b>Every day after</b><span>Moisturise morning and night with a light, oil-free lotion.</span></li>
+      <li><b>Days 5 to 10</b><span>It fades gradually. A gentle scrub then evens it out before your next tan.</span></li>
+    </ol></div>
+  </div>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:0"><div class="in">
+  <div class="head"><h2>Questions</h2></div>
+  <div class="faq">
+    <details><summary>Will it look orange?</summary><p>No. The colour is matched to your undertone, and a professional solution develops into a brown, not orange, tan. Most streaks and orange patches come from skipped prep or moisturiser on the skin.</p></details>
+    <details><summary>How long does it last?</summary><p>Usually 5 to 10 days, depending on your skin, how often you shower and how well you moisturise.</p></details>
+    <details><summary>When should I book before an event?</summary><p>One to two days before, so the colour has fully developed and you've had your first rinse. For a wedding, book a trial a week or two ahead.</p></details>
+    <details><summary>Can I work out or swim after?</summary><p>Wait until after your first rinse. Sweat and chlorine both fade a tan faster, so go easy for the first couple of days.</p></details>
+    <details><summary>Will it come off on my clothes or sheets?</summary><p>The bronzer can transfer before your first rinse, so wear dark, loose clothes and use dark sheets that night. After rinsing, it won't rub off.</p></details>
+    <details><summary>How do I pay?</summary><p>At the studio after your appointment. You don't pay anything to book.</p></details>
+  </div>
+</div></section>
+
+<section class="band about" id="visit"><div class="in">
+  <div class="head"><h2>Visit</h2><p class="muted">By appointment only, so we're never running behind. Book online or send a message.</p></div>
+  <div class="vis">
+    <div><h3>Studio</h3><p>1317 Spray Tans<br>123 Main Street, Suite 2<br>Your City, ST 00000</p></div>
+    <div><h3>Hours</h3><div class="hrs"><span>Monday</span><span>12–7 PM</span><span>Tuesday to Friday</span><span>10 AM–8 PM</span><span>Saturday</span><span>9 AM–3 PM</span><span>Sunday</span><span>11 AM–4 PM</span></div></div>
+    <div><h3>Contact</h3><p>(555) 013-1317<br>hello@1317spraytans.com<br>Instagram @1317spraytans</p></div>
+  </div>
+  <p class="fine">Sample address, hours and contact details, to be replaced with 1317's own.</p>
+</div></section>
+
+<section class="band close"><div class="in">
+  <h2>Book your tan</h2>
+  <p style="max-width:44ch">Open times come straight from the studio calendar. Pick one and you're in.</p>
+  <a class="btn inv" href="book/">See open times</a>
+</div></section>
+</main>
+<footer class="foot"><div class="in">
+  <a class="mark" href="#top" aria-label="1317 spray tans, back to top" style="text-decoration:none"><b>1317</b><span>spray tans</span></a>
+  <span>© 2026 1317 Spray Tans</span>
+  <span>Site by Virgo Digital</span>
+</div></footer>
+
+</body>
+</html>
