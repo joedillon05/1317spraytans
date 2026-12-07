@@ -118,9 +118,75 @@ details p{padding:0 0 24px;max-width:64ch;color:var(--muted)}
 .foot .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;padding-block:32px;font-size:13px}
 .foot .mark b{font-size:26px}
 @media(max-width:600px){.links .hide{display:none}.nav .in{min-height:64px}.tl li{grid-template-columns:1fr;gap:4px}.item{grid-template-columns:1fr}.item .pr{text-align:left}}
+
+/* polish */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:var(--ink);color:var(--on)}
+p{text-wrap:pretty}
+.btn{transition:background .25s,transform .25s cubic-bezier(.2,.7,.2,1)}
+.btn:active{transform:scale(.97)}
+.btn .ar{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.btn:hover .ar{transform:translateX(4px)}
+.txt{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;border-bottom:0;padding-bottom:3px;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
+.txt:hover{background-size:0 1px;background-position:100% 100%}
+.links a:not(.btn){background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .3s cubic-bezier(.2,.7,.2,1)}
+.links a:not(.btn):hover{text-decoration:none;background-size:calc(100% - .32em) 1px}
+.nav{transition:box-shadow .3s}
+.nav.sc{box-shadow:0 10px 30px -24px rgba(17,17,17,.5)}
+.item{transition:padding .35s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.item:hover{padding-left:12px}}
+.sw{align-items:flex-start}
+.sw figure{margin:0;display:grid;justify-items:center;gap:8px;font-size:11px;letter-spacing:.32em;padding-left:.32em}
+.sw i{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.sw figure:hover i{transform:translateY(-4px)}}
+summary::after{content:"+";transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+details[open] summary::after{content:"+";transform:rotate(45deg)}
+:root{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;transition:height .4s cubic-bezier(.2,.7,.2,1),content-visibility .4s allow-discrete}
+details[open]::details-content{height:auto}
+.foot a.mark{transition:opacity .2s}.foot a.mark:hover{opacity:.7}
+
+/* motion: only when JS runs and the visitor hasn't asked for less motion */
+.fan{transform-origin:200px 460px;transition:transform 1.1s cubic-bezier(.16,.8,.2,1)}
+html.js .fan{transform:rotate(var(--r))}
+html.js.ready .fan{transform:none}
+html.js .fan.f2{transition-delay:.06s}html.js .fan.f1{transition-delay:.12s}
+@media(hover:hover){html.ready .pic:hover .f3{transform:rotate(-3deg)}html.ready .pic:hover .f1{transform:rotate(3deg)}}
+html.js .hero .words>*{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1)}
+html.js.ready .hero .words>*{opacity:1;transform:none}
+html.js .hero .words>*:nth-child(2){transition-delay:.08s}html.js .hero .words>*:nth-child(3){transition-delay:.16s}html.js .hero .words>*:nth-child(4){transition-delay:.24s}
+html.js [data-r]{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1);transition-delay:calc(var(--i,0) * 70ms)}
+html.js [data-r].on{opacity:1;transform:none}
+html.js .item[data-r]{transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1),padding .35s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 70ms),calc(var(--i,0) * 70ms),0s}
+
+/* opening spray */
+html.int .nav,html.int main,html.int .foot{visibility:hidden}
+#intro{position:fixed;inset:0;z-index:100;background:var(--blush);display:grid;place-items:center;cursor:pointer;transition:opacity .45s,transform .6s cubic-bezier(.7,0,.3,1)}
+#intro.out{opacity:0;transform:translateY(-3%);pointer-events:none}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro .w{position:relative;display:inline-flex;flex-direction:column;align-items:center;line-height:.82}
+#intro b{font-weight:700;font-size:clamp(96px,22vw,220px);letter-spacing:-.075em;margin-left:-.06em;position:relative;color:var(--line)}
+#intro b::after{content:attr(data-t);position:absolute;inset:0;color:var(--ink);-webkit-mask:linear-gradient(90deg,#000 40%,transparent 60%) 100% 0/250% 100% no-repeat;mask:linear-gradient(90deg,#000 40%,transparent 60%) 100% 0/250% 100% no-repeat;animation:tanin 1.15s .15s cubic-bezier(.45,0,.35,1) forwards}
+@keyframes tanin{to{-webkit-mask-position:0 0;mask-position:0 0}}
+#intro span{font-size:clamp(13px,2.4vw,22px);letter-spacing:.62em;padding-left:.62em;margin-top:.7em;line-height:1;opacity:0;animation:fadein .6s 1s forwards}
+@keyframes fadein{to{opacity:1}}
+#intro button{position:absolute;right:max(5vw,16px);bottom:max(4vh,20px);background:none;border:0;font:400 12px var(--sans);letter-spacing:.42em;color:var(--muted);padding:12px 0 12px 12px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#intro{display:none}html.js .fan,html.js .hero .words>*,html.js [data-r]{opacity:1!important;transform:none!important;transition:none!important}*{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<script>
+(function(){
+  var d=document.documentElement, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  d.classList.add('js');
+  var seen=false;try{seen=sessionStorage.getItem('1317intro')==='1'}catch(e){}
+  setTimeout(function(){d.classList.add('ready')},3500);
+  if(still||seen){d.classList.add('noint');return}
+  try{sessionStorage.setItem('1317intro','1')}catch(e){}
+  d.classList.add('int');
+  setTimeout(function(){d.classList.remove('int');d.classList.add('ready')},3500);
+})();
+</script>
 <header class="nav"><div class="in">
   <a class="mark" href="#top" aria-label="1317 spray tans, home"><b>1317</b><span>spray tans</span></a>
   <nav class="links" aria-label="Main">
@@ -135,23 +201,23 @@ details p{padding:0 0 24px;max-width:64ch;color:var(--muted)}
     <div class="lock" aria-label="1317 spray tans"><b>1317</b><span>spray tans</span></div>
     <h1>A tan that looks like your own</h1>
     <p class="l">Custom spray tans by appointment. Every tan is matched to your skin, blended by hand and done in about half an hour.</p>
-    <div class="cta"><a class="btn" href="book/">Book your tan</a><a class="txt" href="#menu">See the menu</a></div>
+    <div class="cta"><a class="btn" href="book/">Book your tan <span class="ar" aria-hidden="true">→</span></a><a class="txt" href="#menu">See the menu</a></div>
   </div>
   <div class="pic" aria-hidden="true">
     <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" class="cards">
       <!-- back card: ink -->
-      <g transform="rotate(-14 200 460)">
+      <g class="fan f3" style="--r:14deg"><g transform="rotate(-14 200 460)">
         <rect x="95" y="110" width="210" height="330" fill="var(--ink)"/>
         <text class="k" x="0" y="0" fill="var(--on)" transform="translate(112 300) rotate(-90)">by appointment only</text>
-      </g>
+      </g></g>
       <!-- middle card: paper -->
-      <g transform="rotate(-4 200 460)">
+      <g class="fan f2" style="--r:4deg"><g transform="rotate(-4 200 460)">
         <rect x="95" y="110" width="210" height="330" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/>
         <text class="k" x="112" y="140" fill="var(--muted)">no. 0001</text>
         <g stroke="var(--line)" stroke-width="1"><line x1="118" y1="200" x2="282" y2="200"/><line x1="118" y1="238" x2="282" y2="238"/><line x1="118" y1="276" x2="282" y2="276"/><line x1="118" y1="314" x2="282" y2="314"/></g>
-      </g>
+      </g></g>
       <!-- front card: blush-deep appointment card -->
-      <g transform="rotate(6 200 460)">
+      <g class="fan f1" style="--r:-6deg"><g transform="rotate(6 200 460)">
         <rect x="95" y="110" width="210" height="330" fill="var(--deep)" stroke="var(--ink)" stroke-width="1.2"/>
         <circle cx="200" cy="140" r="7" fill="var(--blush)" stroke="var(--ink)" stroke-width=".8"/>
         <text class="k" x="200" y="180" text-anchor="middle">your appointment</text>
@@ -160,7 +226,7 @@ details p{padding:0 0 24px;max-width:64ch;color:var(--muted)}
         <g class="row"><text class="k" x="118" y="318">time</text><text class="v" x="282" y="318" text-anchor="end">10:30 am</text><line x1="118" y1="328" x2="282" y2="328"/></g>
         <g class="row"><text class="k" x="118" y="358">shade</text><text class="v" x="282" y="358" text-anchor="end">matched</text><line x1="118" y1="368" x2="282" y2="368"/></g>
         <text class="m" x="200" y="420" text-anchor="middle">1317</text>
-      </g>
+      </g></g>
     </svg>
   </div>
 </section>
@@ -180,7 +246,7 @@ details p{padding:0 0 24px;max-width:64ch;color:var(--muted)}
     <div class="item"><h3>Bridal and event trial</h3><span class="pr">$80</span><p class="meta">60 min · book 1–2 weeks out</p><p>A shade consult and full trial tan, so the day-of tan is exactly what you want.</p></div>
   </div>
   <div class="shades">
-    <div class="sw" aria-hidden="true"><i style="background:#e9bf9c"></i><i style="background:#c99068"></i><i style="background:#a8714a"></i></div>
+    <div class="sw" aria-hidden="true"><figure><i style="background:#e9bf9c"></i>light</figure><figure><i style="background:#c99068"></i>medium</figure><figure><i style="background:#a8714a"></i>deep</figure></div>
     <p class="muted">Light, medium or deep: your shade is chosen with you before we start, from your skin tone and how long you want it to last.</p>
   </div>
   <p class="fine">Sample menu and prices, to be confirmed by 1317.</p>
@@ -238,7 +304,7 @@ details p{padding:0 0 24px;max-width:64ch;color:var(--muted)}
 <section class="band close"><div class="in">
   <h2>Book your tan</h2>
   <p style="max-width:44ch">Open times come straight from the studio calendar. Pick one and you're in.</p>
-  <a class="btn inv" href="book/">See open times</a>
+  <a class="btn inv" href="book/">See open times <span class="ar" aria-hidden="true">→</span></a>
 </div></section>
 </main>
 <footer class="foot"><div class="in">
@@ -247,5 +313,73 @@ details p{padding:0 0 24px;max-width:64ch;color:var(--muted)}
   <span>Site by Virgo Digital</span>
 </div></footer>
 
+<script>
+(function(){
+var d=document.documentElement, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function ready(){d.classList.add('ready')}
+try{
+  if(d.classList.contains('int')) intro();
+  else requestAnimationFrame(function(){requestAnimationFrame(ready)});
+}catch(e){d.classList.remove('int');ready()}
+
+function intro(){
+  var el=document.createElement('div');el.id='intro';
+  el.innerHTML='<canvas></canvas><div class="w" aria-hidden="true"><b data-t="1317">1317</b><span>spray tans</span></div><button type="button">skip</button>';
+  document.body.prepend(el);
+  var cv=el.querySelector('canvas'),ctx=cv.getContext('2d'),b=el.querySelector('b');
+  var W,H,dpr=Math.min(window.devicePixelRatio||1,2);
+  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener('resize',size);
+  var P=[],t0=performance.now(),last=t0,START=150,DUR=1150,done=false,raf;
+  // matches the CSS sweep: cubic-bezier(.45,0,.35,1), close enough for the mist to ride the edge
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+  function frame(now){
+    var t=now-t0,dt=Math.min(now-last,40)/16.7;last=now;
+    var r=b.getBoundingClientRect();
+    if(t>START-60&&t<START+DUR+80){
+      var k=Math.min(Math.max((t-START)/DUR,0),1), ex=r.left+r.width*(-.25+1.5*ease(k));
+      for(var i=0;i<16;i++){
+        P.push({x:ex+(Math.random()-.5)*36,y:r.top-r.height*.2+Math.random()*r.height*1.4,
+          vx:Math.random()*.7+.15,vy:(Math.random()-.5)*.6,age:0,max:450+Math.random()*750,
+          rad:Math.random()*1.5+.35,c:Math.random()<.72?'17,17,17':'222,150,192'});
+      }
+    }
+    ctx.clearRect(0,0,W,H);
+    for(var j=P.length-1;j>=0;j--){
+      var p=P[j];p.age+=16.7*dt;p.x+=p.vx*dt;p.y+=(p.vy+.06)*dt;
+      if(p.age>p.max){P.splice(j,1);continue}
+      ctx.fillStyle='rgba('+p.c+','+((1-p.age/p.max)*.38).toFixed(3)+')';
+      ctx.beginPath();ctx.arc(p.x,p.y,p.rad,0,6.2832);ctx.fill();
+    }
+    if(!done)raf=requestAnimationFrame(frame);
+  }
+  raf=requestAnimationFrame(frame);
+  function end(){
+    if(done)return;done=true;
+    el.classList.add('out');d.classList.remove('int');ready();
+    ['keydown','wheel','touchstart'].forEach(function(e){removeEventListener(e,end)});
+    setTimeout(function(){cancelAnimationFrame(raf);el.remove()},700);
+  }
+  setTimeout(end,1950);
+  el.addEventListener('click',end);
+  ['keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,end,{passive:true})});
+}
+
+// sections rise in as they scroll into view
+var sel='.strip .in>div,.head,.item,.shades,.ab>*,.cols h3,.tl li,details,.vis>div,.close .in>*';
+if('IntersectionObserver' in window&&!still){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll(sel).forEach(function(el){
+    var sib=Array.prototype.filter.call(el.parentElement.children,function(c){return c.matches(sel)});
+    el.style.setProperty('--i',Math.min(sib.indexOf(el),6));el.setAttribute('data-r','');io.observe(el);
+  });
+}
+
+// a soft shadow under the header once the page scrolls
+var nav=document.querySelector('.nav');
+function onS(){nav.classList.toggle('sc',scrollY>8)}
+addEventListener('scroll',onS,{passive:true});onS();
+})();
+</script>
 </body>
 </html>
