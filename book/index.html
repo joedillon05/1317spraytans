@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1317 Booking</title>
-<meta name="claude:search" content="Booking portal prototype for a spray tan studio. Clients pick a service, a day and an open time, then leave their name, phone and email; owners set working hours, services, buffers and connect a Google Calendar so busy times are blocked. Pale pink and black, minimal, like a studio appointment book.">
+<meta name="claude:search" content="Booking portal prototype for a spray tan studio. Clients pick a Luxe or Rapid tan and a shade, a day and an open time, then leave their name, phone and email; owners set working hours, services, buffers and connect a Google Calendar so busy times are blocked. Pale pink and black, minimal, like a studio appointment book.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Poppins:wght@300;400;500;700&display=swap">
 <style>
@@ -45,6 +45,7 @@ h2 i{font-style:normal;font-family:var(--sans);font-size:13px;letter-spacing:.3e
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:9px 18px;cursor:pointer;min-height:44px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--on)}
+.shd{margin-top:20px}.shd h3{font-size:15px;font-weight:500;margin:0 0 10px;font-family:var(--sans);text-transform:none;letter-spacing:0}.shd h3 i{font-style:normal;font-weight:300;color:var(--muted)}
 .days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
 .day{flex:none;scroll-snap-align:start;width:76px;padding:12px 6px;border:1px solid var(--line);background:var(--paper);border-radius:2px;text-align:center;cursor:pointer;line-height:1.2}
 .day b{display:block;font-family:var(--serif);font-weight:400;font-size:34px;line-height:1;margin:4px 0}
@@ -131,12 +132,11 @@ const uid=()=>Math.random().toString(36).slice(2,10);
 const money=n=>'$'+Number(n||0).toFixed(0);
 
 const H=(a,b)=>[a,b];
-const defaults=()=>({v:1,rules:{interval:15,notice:120,horizon:21},
+// Service names and descriptions are 1317's own. Minutes, buffers and prices are samples until 1317 confirms them.
+const defaults=()=>({v:2,rules:{interval:15,notice:120,horizon:21},
  services:[
-  {id:'classic',name:'Classic tan',min:30,buffer:10,price:45,desc:'Rinse after 8 to 12 hours. The everyday glow.'},
-  {id:'express',name:'Express tan',min:30,buffer:10,price:55,desc:'Rinse in 2 to 4 hours; shorter rinse, lighter shade.'},
-  {id:'contour',name:'Contour tan',min:45,buffer:15,price:65,desc:'Hand-blended shading for definition. Great before events.'},
-  {id:'event',name:'Bridal and event trial',min:60,buffer:15,price:80,desc:'Shade consult plus a full trial tan, a week or two out.'}],
+  {id:'luxe',name:'Luxe spray tan',min:30,buffer:10,price:45,shade:true,desc:'A premium formula with longer-lasting results, deeper hydration and a smoother fade.'},
+  {id:'rapid',name:'Rapid spray tan',min:30,buffer:10,price:45,shade:false,desc:'A fast-developing formula that leaves a natural, sun-kissed glow in just a few hours.'}],
  owners:[
   {id:'o1',name:'Owner 1',on:true,hours:{0:null,1:null,2:H('10:00','18:00'),3:H('10:00','18:00'),4:H('12:00','20:00'),5:H('10:00','18:00'),6:H('09:00','15:00')},cal:{source:'sample',syncedAt:null,busy:[]}},
   {id:'o2',name:'Owner 2',on:true,hours:{0:H('11:00','16:00'),1:H('12:00','19:00'),2:null,3:H('12:00','19:00'),4:H('12:00','20:00'),5:H('10:00','17:00'),6:H('09:00','15:00')},cal:{source:'sample',syncedAt:null,busy:[]}}]});
@@ -152,7 +152,7 @@ function sampleBusy(owner,horizon){
 }
 
 let S=defaults(), bookings=[], db=null, mcp=null, mode='local', canWrite=true;
-let pick={svc:'classic',who:'any',day:null,time:null}, tab='bookings', flash='';
+let pick={svc:'luxe',shade:null,who:'any',day:null,time:null}, tab='bookings', flash='';
 
 function busyFor(o){return o.cal.source==='sample'?sampleBusy(o,S.rules.horizon):(o.cal.busy||[])}
 function slotsOn(dayMs,svc,who){
@@ -166,6 +166,7 @@ function slotsOn(dayMs,svc,who){
       if(!out.has(t))out.set(t,[]); out.get(t).push(o.id);} }
   return [...out.entries()].sort((x,y)=>x[0]-y[0]);
 }
+const SHADES=['Light','Medium','Dark','Not sure'];
 const svcOf=id=>S.services.find(s=>s.id===id)||S.services[0];
 const ownerOf=id=>S.owners.find(o=>o.id===id);
 
@@ -184,7 +185,10 @@ function renderBook(){
    ${flash?`<p class="msg">${esc(flash)}</p>`:''}
    <section class="step"><h2>Your tan <i>1 of 4</i></h2><div class="svc" role="radiogroup">
     ${S.services.map(s=>`<label><input type="radio" name="svc" value="${esc(s.id)}" ${s.id===svc.id?'checked':''}><span><strong>${esc(s.name)}</strong><small>${esc(s.desc)}</small></span><span class="p">${money(s.price)}<small>${esc(s.min)} min</small></span></label>`).join('')}
-   </div></section>
+   </div>
+   ${svc.shade?`<div class="shd"><h3>Shade <i>optional</i></h3><div class="chips">${SHADES.map(x=>`<button class="chip" data-shade="${esc(x)}" aria-pressed="${pick.shade===x}">${esc(x)}</button>`).join('')}</div></div>`
+    :`<p class="msg shd">No shade to pick with a Rapid tan. It develops for as long as you leave it on, so three hours leaves you more tan than one.</p>`}
+   </section>
    ${S.owners.filter(o=>o.on).length>1?`<section class="step"><h2>With <i>optional</i></h2><div class="chips">
     <button class="chip" data-who="any" aria-pressed="${pick.who==='any'}">First available</button>
     ${S.owners.filter(o=>o.on).map(o=>`<button class="chip" data-who="${esc(o.id)}" aria-pressed="${pick.who===o.id}">${esc(o.name)}</button>`).join('')}
@@ -201,10 +205,10 @@ function renderBook(){
      <div class="f"><label for="nm">Full name</label><input id="nm" name="name" autocomplete="name" required></div>
      <div class="two"><div class="f"><label for="ph">Phone</label><input id="ph" name="phone" type="tel" autocomplete="tel" required></div>
      <div class="f"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required></div></div>
-     <div class="f"><label for="nt">Anything we should know? <span style="font-weight:300">(optional)</span></label><textarea id="nt" name="notes" placeholder="First tan, shade you're after, an event date"></textarea></div>
+     <div class="f"><label for="nt">Anything we should know? <span style="font-weight:300">(optional)</span></label><textarea id="nt" name="notes" placeholder="First tan, an event date, anything else"></textarea></div>
      <p class="note" id="err" role="alert"></p>
      <div><button class="btn" id="go" ${ready?'':'disabled'}>Confirm booking</button></div>
-     <p class="note">No payment now. You pay at the studio.</p>
+     <p class="note">No payment now.</p>
     </form></section>
   </div>
   <aside class="sum" aria-label="Your booking"><h2 style="margin:0;font-size:26px">Your booking</h2>${sumHTML(svc)}<button class="btn" id="go2" ${ready?'':'disabled'}>Go to details</button><p class="note">${esc(modeNote())}</p></aside>
@@ -214,7 +218,7 @@ function renderBook(){
 }
 function sumHTML(svc){
   const o=pick.time?ownerOf(assignOwner()):null;
-  return `<dl><dt>Tan</dt><dd>${esc(svc.name)}, ${money(svc.price)}</dd><dt>Length</dt><dd>${esc(svc.min)} min</dd>
+  return `<dl><dt>Tan</dt><dd>${esc(svc.name)}, ${money(svc.price)}</dd>${svc.shade?`<dt>Shade</dt><dd>${esc(pick.shade||'Not picked')}</dd>`:`<dt>Shade</dt><dd>Develops as long as you leave it on</dd>`}<dt>Length</dt><dd>${esc(svc.min)} min</dd>
   <dt>Day</dt><dd>${pick.time?esc(fmtD(pick.time)):'Not picked'}</dd><dt>Time</dt><dd>${pick.time?fmtT(pick.time):'Not picked'}</dd>
   ${o?`<dt>With</dt><dd>${esc(o.name)}</dd>`:''}</dl>`;
 }
@@ -228,16 +232,17 @@ async function confirmBooking(){
   if(mode==='db') await loadBookings();
   const oid=assignOwner(); if(!oid){flash='That time was just taken. Pick another one.';pick.time=null;renderBook();return}
   const svc=svcOf(pick.svc);
-  const b={id:uid(),serviceId:svc.id,service:svc.name,ownerId:oid,start:pick.time,end:pick.time+svc.min*6e4,name:v.name.trim().slice(0,80),phone:v.phone.trim().slice(0,40),email:v.email.trim().slice(0,120),notes:(v.notes||'').trim().slice(0,500),createdAt:Date.now(),status:'new'};
+  const b={id:uid(),serviceId:svc.id,service:svc.name,shade:svc.shade?(pick.shade||'Not sure'):'',ownerId:oid,start:pick.time,end:pick.time+svc.min*6e4,name:v.name.trim().slice(0,80),phone:v.phone.trim().slice(0,40),email:v.email.trim().slice(0,120),notes:(v.notes||'').trim().slice(0,500),createdAt:Date.now(),status:'new'};
   $('#go').disabled=true;
   try{ await saveBooking(b) }catch(e){err.textContent='Could not save the booking. Try again.';$('#go').disabled=false;return}
   bookings.push(b);
   const o=ownerOf(oid);
   $('#app').innerHTML=`<div class="wrap"><div class="done"><h1>You're booked</h1>
-   <p style="margin:0;font-size:18px">${esc(svc.name)} with ${esc(o?o.name:'the studio')}<br><strong style="font-weight:500">${esc(fmtD(b.start))}, ${fmtT(b.start)}</strong></p>
+   <p style="margin:0;font-size:18px">${esc(svc.name)}${b.shade?`, ${esc(b.shade.toLowerCase())} shade`:''} with ${esc(o?o.name:'the studio')}<br><strong style="font-weight:500">${esc(fmtD(b.start))}, ${fmtT(b.start)}</strong></p>
    <p class="note">We'll text ${esc(b.phone)} if anything changes.</p>
    <h2 style="font-size:24px;margin:8px 0 0">Before you come in</h2>
-   <ul><li>Shave or wax at least 24 hours before.</li><li>Exfoliate the day before; skip lotion, deodorant and makeup on the day.</li><li>Wear loose, dark clothes and bring flip-flops.</li></ul>
+   <ul><li>Exfoliate 12 to 24 hours before with a gentle, oil-free exfoliator. No Dove.</li><li>Shave or wax at least 12 to 24 hours before.</li><li>On the day, skip lotions, oils, deodorant and makeup.</li><li>Wear dark, loose clothes and flip-flops, and no jewelry.</li><li>Drink plenty of water in the days before.</li></ul>
+   ${svc.shade?'':'<p class="note">Rapid tan: the longer you leave it on before your first rinse, the deeper it gets.</p>'}
    <div class="row"><button class="ghost" id="again">Book another</button></div></div></div>`;
   pick.time=null; flash='';
 }
@@ -257,7 +262,7 @@ function pBookings(){
   const up=bookings.filter(b=>b.end>Date.now()-DAY).sort((a,b)=>a.start-b.start);
   if(!up.length)return `<p class="empty">No bookings yet. Make a test one from the client view.</p>`;
   return `<div>${up.map(b=>{const o=ownerOf(b.ownerId);return `<div class="bk"><div class="when"><b>${fmtT(b.start)}</b><small>${esc(new Date(b.start).toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'}))}</small></div>
-   <div><strong style="font-weight:500">${esc(b.name)}</strong> · ${esc(b.service)} · ${esc(o?o.name:'')}<br><span class="status">${esc(b.phone)} · ${esc(b.email)}</span>${b.notes?`<br><span class="status">${esc(b.notes)}</span>`:''}</div>
+   <div><strong style="font-weight:500">${esc(b.name)}</strong> · ${esc(b.service)}${b.shade?` (${esc(b.shade.toLowerCase())})`:''} · ${esc(o?o.name:'')}<br><span class="status">${esc(b.phone)} · ${esc(b.email)}</span>${b.notes?`<br><span class="status">${esc(b.notes)}</span>`:''}</div>
    <div class="act row">${b.status==='cancelled'?'<span class="tag">cancelled</span>':b.status==='on-calendar'?'<span class="tag">on calendar</span>':`<button class="ghost" data-addcal="${esc(b.id)}">Add to my calendar</button>`}
    ${b.status!=='cancelled'?`<button class="ghost" data-cancel="${esc(b.id)}">Cancel</button>`:''}</div></div>`}).join('')}</div>
    <p class="note">Add to my calendar writes the booking to the Google Calendar of whoever is signed in here. In the live site this happens on its own the moment a client books.</p>`;
@@ -278,9 +283,9 @@ function pHours(){
   </tbody></table></div>`;
 }
 function pSvcs(){
-  return `<div class="scroll"><table><thead><tr><th>Service</th><th class="num">Minutes</th><th class="num">Buffer</th><th class="num">Price $</th><th></th></tr></thead><tbody>
+  return `<div class="scroll"><table><thead><tr><th>Service</th><th class="num">Minutes</th><th class="num">Buffer</th><th class="num">Price $</th><th>Shade step</th><th></th></tr></thead><tbody>
   ${S.services.map((s,i)=>`<tr><td><input type="text" data-sn="${i}" value="${esc(s.name)}" aria-label="Service name" style="width:100%;min-width:160px"><br><input type="text" data-sd="${i}" value="${esc(s.desc)}" aria-label="Description" style="width:100%;min-width:160px;margin-top:6px;font-size:14px"></td>
-  <td class="num"><input type="number" min="5" step="5" data-sm="${i}" value="${esc(s.min)}" aria-label="Minutes"></td><td class="num"><input type="number" min="0" step="5" data-sb="${i}" value="${esc(s.buffer)}" aria-label="Buffer minutes"></td><td class="num"><input type="number" min="0" step="1" data-sp="${i}" value="${esc(s.price)}" aria-label="Price"></td>
+  <td class="num"><input type="number" min="5" step="5" data-sm="${i}" value="${esc(s.min)}" aria-label="Minutes"></td><td class="num"><input type="number" min="0" step="5" data-sb="${i}" value="${esc(s.buffer)}" aria-label="Buffer minutes"></td><td class="num"><input type="number" min="0" step="1" data-sp="${i}" value="${esc(s.price)}" aria-label="Price"></td><td><input type="checkbox" data-sshade="${i}" ${s.shade?'checked':''} aria-label="Clients pick a shade for ${esc(s.name)}" style="width:18px;height:18px;accent-color:#111"></td>
   <td>${S.services.length>1?`<button class="ghost" data-sdel="${i}" aria-label="Remove ${esc(s.name)}">Remove</button>`:''}</td></tr>`).join('')}
   </tbody></table></div><div class="row"><button class="ghost" id="sadd">Add service</button></div>
   <p class="note">Buffer is clean-up time kept free before and after each appointment.</p>`;
@@ -313,9 +318,9 @@ async function loadBookings(){
   try{const q=await db.collection('bookings').orderBy('start').limit(500).get();bookings=q.docs.map(d=>d.data()).filter(x=>x&&typeof x.start==='number')}catch(e){}
 }
 function clean(c){
-  if(!c||!Array.isArray(c.services)||!Array.isArray(c.owners)||!c.rules)return null;
+  if(!c||c.v!==2||!Array.isArray(c.services)||!Array.isArray(c.owners)||!c.rules)return null;
   c.rules.interval=Number(c.rules.interval)||15;c.rules.notice=Number(c.rules.notice)||0;c.rules.horizon=Math.min(60,Math.max(7,Number(c.rules.horizon)||21));
-  c.services.forEach(s=>{s.min=Number(s.min)||30;s.buffer=Number(s.buffer)||0;s.price=Number(s.price)||0;s.id=String(s.id)});
+  c.services.forEach(s=>{s.min=Number(s.min)||30;s.buffer=Number(s.buffer)||0;s.price=Number(s.price)||0;s.id=String(s.id);s.shade=s.shade!==false});
   c.owners.forEach(o=>{o.id=String(o.id);o.cal=o.cal||{source:'sample',busy:[]};o.cal.busy=(o.cal.busy||[]).filter(b=>Array.isArray(b)&&b.length===2).map(b=>[Number(b[0]),Number(b[1])])});
   return c;
 }
@@ -376,6 +381,7 @@ document.addEventListener('change',e=>{
   if(d.hon!==undefined){const [i,day]=d.hon.split(':').map(Number);S.owners[i].hours[day]=t.checked?['10:00','18:00']:null;queueSave();render();return}
   if(d.hs!==undefined||d.he!==undefined){const [i,day]=(d.hs||d.he).split(':').map(Number),h=S.owners[i].hours[day];if(!h||!/^\d\d:\d\d$/.test(t.value))return;const nh=[...h];nh[d.hs!==undefined?0:1]=t.value;if(nh[0]>=nh[1]){flash='End time must be after start time.';render();return}S.owners[i].hours[day]=nh;queueSave();return}
   if(d.sn!==undefined){S.services[+d.sn].name=t.value.trim().slice(0,60)||'Service';queueSave();return}
+  if(d.sshade!==undefined){S.services[+d.sshade].shade=t.checked;queueSave();return}
   if(d.sd!==undefined){S.services[+d.sd].desc=t.value.trim().slice(0,140);queueSave();return}
   for(const [k,f] of [['sm','min'],['sb','buffer'],['sp','price']]) if(d[k]!==undefined){S.services[+d[k]][f]=Math.max(0,Number(t.value)||0);queueSave();return}
   if(d.rule){let v=Number(t.value)||0;if(d.rule==='notice')v=Math.round(v*60);if(d.rule==='horizon')v=Math.min(60,Math.max(7,v));S.rules[d.rule]=v;queueSave();return}
@@ -383,6 +389,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,a'); if(!b)return; const d=b.dataset;
   if(d.who){pick.who=d.who;pick.time=null;renderBook();return}
+  if(d.shade){pick.shade=pick.shade===d.shade?null:d.shade;renderBook();return}
   if(d.day){pick.day=+d.day;pick.time=null;renderBook();return}
   if(d.t){pick.time=+d.t;flash='';renderBook();return}
   if(b.id==='dl'||b.id==='dr'){const el=$('#days');el.scrollBy({left:(b.id==='dl'?-1:1)*el.clientWidth*.8,behavior:'smooth'});return}
@@ -398,7 +405,7 @@ document.addEventListener('click',e=>{
   if(d.odel){S.owners.splice(+d.odel,1);queueSave();render();return}
   if(b.id==='oadd'){S.owners.push({id:'o'+uid(),name:'New owner',on:true,hours:{0:null,1:null,2:['10:00','18:00'],3:['10:00','18:00'],4:['10:00','18:00'],5:['10:00','18:00'],6:null},cal:{source:'sample',syncedAt:null,busy:[]}});queueSave();render();return}
   if(d.sdel){S.services.splice(+d.sdel,1);queueSave();render();return}
-  if(b.id==='sadd'){S.services.push({id:'s'+uid(),name:'New service',min:30,buffer:10,price:50,desc:'Describe it in one line.'});queueSave();render();return}
+  if(b.id==='sadd'){S.services.push({id:'s'+uid(),name:'New service',min:30,buffer:10,price:50,shade:true,desc:'Describe it in one line.'});queueSave();render();return}
   if(b.id==='reset'){S=defaults();queueSave();flash='Back to the sample setup.';render();return}
 });
 document.addEventListener('submit',e=>{e.preventDefault();confirmBooking()});
