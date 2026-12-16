@@ -4,388 +4,692 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>1317 Spray Tans</title>
-<meta name="claude:search" content="Website for a spray tan studio: a home page with the 1317 wordmark, Luxe and Rapid spray tans from a vegan sunless line, on-site group tanning, prep and aftercare timelines, frequently asked questions, visit details and a book now link. Pale pink and black, minimal and airy, like a boutique salon site.">
+<title>1317 Spray Tans | Natural, vegan spray tans by appointment</title>
+<meta name="description" content="1317 Spray Tans: all natural, vegan spray tans by appointment. Luxe and Rapid tans with SJOLIE's Luxury Sunless line, plus on-site tanning for groups.">
+<meta name="theme-color" content="#ffedf8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="1317 Spray Tans">
+<meta property="og:description" content="All natural, vegan spray tans by appointment. Luxe, Rapid and on-site group tans.">
+<meta name="claude:search" content="Website for a spray tan studio: a home page where the 1317 wordmark shows as a tan line in an airbrushed bronze cloud, Luxe and Rapid spray tans from a vegan sunless line, on-site group tanning, prep and aftercare timelines, frequently asked questions, visit details and a book now link. Pale pink, black and bronze.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-weight='700' font-size='25' letter-spacing='-2' fill='%23ffedf8'%3E1317%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Poppins:wght@300;400;500;700&display=swap">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-/* VOICE occasion: a small studio's own site, quiet and confident, a lot of air
-   IDEA the studio's printed menu card: pink stock, heavy black numerals, tracked lowercase, ruled rows
-   PICTURE a fan of three appointment cards (ink, paper, blush-deep), the front one filled in like a booking
-   COLOUR blush #ffedf8 everywhere, ink #111 type and the closing band, blush-deep fields, a bronze glow only in the shade swatches
-   TYPE Poppins 700 for the 1317 wordmark, Instrument Serif uppercase for headings (stand-in for Perandory Condensed), Poppins 300 text
-   LAYOUT laptop: wordmark and words left, cards right, then full-width ruled sections; phone: wordmark, cards, words, one column */
-:root{color-scheme:light;--blush:#ffedf8;--deep:#f8d6ea;--paper:#fff;--ink:#111;--muted:#5c4a55;--line:#e9c9dc;--glow:#b5784c;--on:#ffedf8;--serif:"Instrument Serif","Perandory Condensed","Times New Roman",serif;--sans:"Poppins","Helvetica Neue",Arial,sans-serif}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* 1317 Spray Tans, home page
+   Direction
+   product    a small studio that sprays natural, vegan tans by appointment
+   character  warm, exact, a little playful
+   world      the spray itself, bronze mist on pink paper, and the studio's printed menu card
+   moment     the hero: the 1317 wordmark left as a tan line inside an airbrushed bronze cloud
+   signature  sprayed swatches, only where a shade or a develop time is shown
+   Colour     blush page, paper bands, ink for type and actions, bronze only inside the sprayed moments
+   Type       Poppins for the wordmark and text, Instrument Serif capitals for display (stand-in for Perandory Condensed)
+   Spacing    4px grid. Radius: controls 10, cards 16, buttons are pills */
+
+/* tokens */
+:root{
+  color-scheme:light;
+  --blush:#ffedf8; --deep:#f8d6ea; --paper:#fff; --line:#e9c9dc;
+  --ink:#111; --muted:#5c4a55; --faint:#786370; --on:#ffedf8; --on-muted:#c9b3c0; --line-dark:#2e2a2c;
+  --tan-1:#e9bf9c; --tan-2:#c99068; --tan-3:#a8714a;
+  --serif:"Instrument Serif","Perandory Condensed","Times New Roman",serif;
+  --sans:"Poppins","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:20px; --nav:64px; --band:64px;
+}
+@media(min-width:720px){:root{--pad:32px;--band:96px}}
+@media(min-width:1024px){:root{--pad:48px;--nav:72px;--band:128px}}
+
+/* base */
+*,*::before,*::after{box-sizing:border-box}
+*{min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 16px);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 body{margin:0;background:var(--blush);color:var(--ink);font:300 16px/1.65 var(--sans);overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure,table{margin:0;padding:0}
+ol,ul{list-style:none}
 a{color:inherit}
-img,svg{max-width:100%}
-.in{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.band{padding-block:clamp(56px,8vw,112px)}
-h1,h2,h3{font-family:var(--serif);font-weight:400;text-transform:uppercase;line-height:1;margin:0;letter-spacing:-.005em;text-wrap:balance}
-h2{font-size:clamp(40px,5vw,60px)}
-h3{font-size:26px}
-p{margin:0}
-.sp{font-size:13px;letter-spacing:.42em;text-transform:lowercase}
-.muted{color:var(--muted)}
-/* nav */
-.nav{position:sticky;top:0;z-index:10;background:var(--blush);border-bottom:1px solid var(--line)}
-.nav .in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
-.mark{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1}
-.mark b{font-weight:700;font-size:30px;letter-spacing:-.07em}
-.mark span{font-size:8.5px;letter-spacing:.44em;padding-left:.44em;margin-top:4px}
-.links{display:flex;gap:clamp(14px,2.4vw,32px);align-items:center}
-.links a{text-decoration:none;font-size:13px;letter-spacing:.32em;padding:12px 0}
-.links a:hover{text-decoration:underline;text-underline-offset:6px}
-.links .btn{letter-spacing:.02em;padding:10px 22px}.links .btn:hover{text-decoration:none}
-@media(max-width:879px){.links .hide{display:none}}
-@media(max-width:600px){.nav .in{min-height:64px}.links a:not(.btn){display:none}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:var(--on);text-decoration:none;border-radius:999px;padding:14px 30px;min-height:48px;font-weight:500;font-size:15px;letter-spacing:.02em;border:0;cursor:pointer}
-.btn:hover{background:#000}
-.btn.sm{padding:10px 22px;min-height:44px;font-size:14px}
-.btn.inv{background:var(--on);color:var(--ink)}
-.txt{font-weight:500;text-decoration:none;border-bottom:1px solid currentColor;padding:12px 0 2px}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-/* hero */
-.hero{display:grid;gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(40px,6vw,88px)}
-@media(min-width:880px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
-.lock{display:inline-flex;flex-direction:column;align-items:center;line-height:.82}
-.lock b{font-weight:700;font-size:clamp(112px,19vw,236px);letter-spacing:-.075em;margin-left:-.06em}
-.lock span{font-size:clamp(14px,1.9vw,23px);letter-spacing:.62em;padding-left:.62em;margin-top:.7em;line-height:1}
-.hero h1{font-size:clamp(34px,3.6vw,46px);margin-top:clamp(28px,4vw,48px);max-width:16ch}
-.hero p.l{margin-top:16px;max-width:46ch;font-size:17px}
-.cta{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:28px}
-.pic{position:relative;aspect-ratio:4/5;max-height:620px;width:100%;justify-self:center}
-.pic svg{position:absolute;inset:0;width:100%;height:100%}
-.cards text{font-family:var(--sans);fill:var(--ink)}.cards .k{font-size:10px;font-weight:400;letter-spacing:.32em}.cards .t{font-family:var(--serif);font-size:30px;text-transform:uppercase}.cards .v{font-size:13px;font-weight:300}.cards .row line{stroke:var(--ink);stroke-width:.8}.cards .m{font-size:26px;font-weight:700;letter-spacing:-.07em}
-@media(max-width:879px){.hero{text-align:left}.pic{max-width:440px;order:-1;justify-self:start}.hero .words{order:-2}}
-/* facts strip */
-.strip{border-block:1px solid var(--line)}
-.strip .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.strip .in>div{padding-block:26px;display:flex;gap:14px;align-items:baseline}
-.strip b{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;white-space:nowrap}
-@media(max-width:600px){.strip .in>div{display:grid;grid-template-columns:5.4em minmax(0,1fr);padding-block:16px}.strip .in>div+div{border-top:1px solid var(--line)}.strip b{font-size:34px}}
-/* menu */
-.head{display:grid;gap:14px;margin-bottom:clamp(28px,4vw,48px)}
-@media(min-width:880px){.head{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}}
-.menu{border-top:1px solid var(--ink)}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.item h3{font-size:clamp(28px,3vw,36px)}
-.item .pr{font-family:var(--serif);font-size:clamp(28px,3vw,36px);white-space:nowrap;text-align:right}
-.item p{grid-column:1/-1;max-width:62ch;color:var(--muted)}
-.item .meta{grid-column:1/-1;font-size:13px;letter-spacing:.32em}
-.shades{display:grid;gap:20px;margin-top:40px;align-items:center}
-@media(min-width:700px){.shades{grid-template-columns:auto minmax(0,1fr)}}
-.sw{display:flex;gap:10px}
-.sw i{display:block;width:54px;height:54px;border-radius:50%;border:1px solid var(--line)}
-.fine{font-size:13px;color:var(--muted);margin-top:18px}
-/* about */
-.about{background:var(--paper)}
-.ab{display:grid;gap:clamp(32px,5vw,72px);align-items:center}
-@media(min-width:880px){.ab{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
-.big{font-family:var(--serif);text-transform:uppercase;font-size:clamp(84px,13vw,176px);line-height:.85;letter-spacing:-.01em}
-.big small{display:block;font-family:var(--sans);font-size:14px;letter-spacing:.42em;text-transform:lowercase;margin-bottom:12px}
-.ab p+p{margin-top:16px}
-.ab .lead{font-size:clamp(19px,2vw,23px);line-height:1.5;font-weight:300}
-/* prep */
-.cols{display:grid;gap:clamp(40px,6vw,96px)}
-@media(min-width:880px){.cols{grid-template-columns:1fr 1fr}}
-.tl{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--ink)}
-.tl li{display:grid;grid-template-columns:minmax(96px,30%) minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
-.tl b{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:22px;line-height:1.1}
-.tl strong{font-weight:500}
-/* faq */
-.faq{border-top:1px solid var(--ink);max-width:880px}
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-weight:500;font-size:18px;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--serif);font-size:32px;line-height:.7;font-weight:400}
-details[open] summary::after{content:"\2013"}
-details p{padding:0 0 24px;max-width:64ch;color:var(--muted)}
-/* visit */
-.vis{display:grid;gap:40px}
-@media(min-width:880px){.vis{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.vis h3{font-size:24px;margin-bottom:14px}
-.hrs{display:grid;grid-template-columns:auto auto;justify-content:start;gap:4px 28px}
-.hrs span:nth-child(even){white-space:nowrap}
-/* close */
-.close{background:var(--ink);color:var(--on)}
-.close .in{display:grid;gap:28px;justify-items:start}
-.close h2{font-size:clamp(56px,9vw,128px);line-height:.9}
-.foot{background:var(--ink);color:var(--on);border-top:1px solid #333}
-.foot .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;padding-block:32px;font-size:13px}
-.foot .mark b{font-size:26px}
-@media(max-width:600px){.links .hide{display:none}.nav .in{min-height:64px}.tl li{grid-template-columns:1fr;gap:4px}.item{grid-template-columns:1fr}.item .pr{text-align:left}}
-
-/* polish */
-.item a,.faq a,.vis a{text-underline-offset:3px;text-decoration-thickness:1px}
-.item.grp .pr{font-family:var(--sans);font-size:13px;letter-spacing:.32em;text-transform:lowercase;align-self:center}
-.item.grp{border-bottom-color:var(--ink)}
-html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+img,svg,canvas{display:block;max-width:100%}
+button{font:inherit;color:inherit}
 ::selection{background:var(--ink);color:var(--on)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.dark :focus-visible{outline-color:var(--on)}
+.skip{position:absolute;left:var(--pad);top:-64px;z-index:30;background:var(--ink);color:var(--on);padding:12px 20px;border-radius:999px;font-weight:500;font-size:14px;text-decoration:none}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.in{max-width:1296px;margin-inline:auto;padding-inline:var(--pad)}
+.band{padding-block:var(--band)}
+.paper{background:var(--paper)}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* type */
+.display{font-family:var(--serif);font-weight:400;text-transform:uppercase;line-height:.96;text-wrap:balance}
+h2.display{font-size:clamp(44px,5.2vw,72px)}
 p{text-wrap:pretty}
-.btn{transition:background .25s,transform .25s cubic-bezier(.2,.7,.2,1)}
-.btn:active{transform:scale(.97)}
-.btn .ar{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-.btn:hover .ar{transform:translateX(4px)}
-.txt{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;border-bottom:0;padding-bottom:3px;transition:background-size .35s cubic-bezier(.2,.7,.2,1)}
-.txt:hover{background-size:0 1px;background-position:100% 100%}
-.links a:not(.btn){background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .3s cubic-bezier(.2,.7,.2,1)}
-.links a:not(.btn):hover{text-decoration:none;background-size:calc(100% - .32em) 1px}
-.nav{transition:box-shadow .3s}
-.nav.sc{box-shadow:0 10px 30px -24px rgba(17,17,17,.5)}
-.item{transition:padding .35s cubic-bezier(.2,.7,.2,1)}
-@media(hover:hover){.item:hover{padding-left:12px}}
-.sw{align-items:flex-start}
-.sw figure{margin:0;display:grid;justify-items:center;gap:8px;font-size:11px;letter-spacing:.32em;padding-left:.32em}
-.sw i{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-@media(hover:hover){.sw figure:hover i{transform:translateY(-4px)}}
-summary::after{content:"+";transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-details[open] summary::after{content:"+";transform:rotate(45deg)}
-:root{interpolate-size:allow-keywords}
-details::details-content{height:0;overflow:clip;transition:height .4s cubic-bezier(.2,.7,.2,1),content-visibility .4s allow-discrete}
-details[open]::details-content{height:auto}
-.foot a.mark{transition:opacity .2s}.foot a.mark:hover{opacity:.7}
+.lead{font-size:clamp(17px,1.4vw,20px);line-height:1.55}
+.muted{color:var(--muted)}
+.small{font-size:14px;line-height:1.55;font-weight:400}
+.num{font-variant-numeric:tabular-nums lining-nums}
+strong{font-weight:500}
+.link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);transition:text-decoration-color .16s var(--ease)}
+.link:hover{text-decoration-color:currentColor}
 
-/* motion: only when JS runs and the visitor hasn't asked for less motion */
-.fan{transform-origin:200px 460px;transition:transform 1.1s cubic-bezier(.16,.8,.2,1)}
-html.js .fan{transform:rotate(var(--r))}
-html.js.ready .fan{transform:none}
-html.js .fan.f2{transition-delay:.06s}html.js .fan.f1{transition-delay:.12s}
-@media(hover:hover){html.ready .pic:hover .f3{transform:rotate(-3deg)}html.ready .pic:hover .f1{transform:rotate(3deg)}}
-html.js .hero .words>*{opacity:0;transform:translateY(16px);transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1)}
-html.js.ready .hero .words>*{opacity:1;transform:none}
-html.js .hero .words>*:nth-child(2){transition-delay:.08s}html.js .hero .words>*:nth-child(3){transition-delay:.16s}html.js .hero .words>*:nth-child(4){transition-delay:.24s}
-html.js [data-r]{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1);transition-delay:calc(var(--i,0) * 70ms)}
-html.js [data-r].on{opacity:1;transform:none}
-html.js .item[data-r]{transition:opacity .8s,transform .9s cubic-bezier(.16,.8,.2,1),padding .35s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 70ms),calc(var(--i,0) * 70ms),0s}
+/* wordmark */
+.mark{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1}
+.mark b{font-weight:700;font-size:28px;letter-spacing:-.07em}
+.mark span{font-size:8px;font-weight:400;letter-spacing:.44em;padding-left:.44em;margin-top:4px}
 
-/* opening spray */
-html.int .nav,html.int main,html.int .foot{visibility:hidden}
-#intro{position:fixed;inset:0;z-index:100;background:var(--blush);display:grid;place-items:center;cursor:pointer;transition:opacity .45s,transform .6s cubic-bezier(.7,0,.3,1)}
-#intro.out{opacity:0;transform:translateY(-3%);pointer-events:none}
-#intro canvas{position:absolute;inset:0;width:100%;height:100%}
-#intro .w{position:relative;display:inline-flex;flex-direction:column;align-items:center;line-height:.82}
-#intro b{font-weight:700;font-size:clamp(96px,22vw,220px);letter-spacing:-.075em;margin-left:-.06em;position:relative;color:var(--line)}
-#intro b::after{content:attr(data-t);position:absolute;inset:0;color:var(--ink);-webkit-mask:linear-gradient(90deg,#000 40%,transparent 60%) 100% 0/250% 100% no-repeat;mask:linear-gradient(90deg,#000 40%,transparent 60%) 100% 0/250% 100% no-repeat;animation:tanin 1.15s .15s cubic-bezier(.45,0,.35,1) forwards}
-@keyframes tanin{to{-webkit-mask-position:0 0;mask-position:0 0}}
-#intro span{font-size:clamp(13px,2.4vw,22px);letter-spacing:.62em;padding-left:.62em;margin-top:.7em;line-height:1;opacity:0;animation:fadein .6s 1s forwards}
-@keyframes fadein{to{opacity:1}}
-#intro button{position:absolute;right:max(5vw,16px);bottom:max(4vh,20px);background:none;border:0;font:400 12px var(--sans);letter-spacing:.42em;color:var(--muted);padding:12px 0 12px 12px;cursor:pointer}
-@media(prefers-reduced-motion:reduce){#intro{display:none}html.js .fan,html.js .hero .words>*,html.js [data-r]{opacity:1!important;transform:none!important;transition:none!important}*{scroll-behavior:auto}}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 28px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--on);font-weight:500;font-size:15px;line-height:1.2;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease),transform .16s var(--ease)}
+.btn:hover{background:#2a2528;border-color:#2a2528}
+.btn:active{transform:scale(.98)}
+.btn .ico{transition:transform .2s var(--ease)}
+.btn:hover .ico{transform:translateX(3px)}
+.btn.sm{min-height:40px;padding:8px 20px;font-size:14px}
+.btn.quiet{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 24%,transparent)}
+.btn.quiet:hover{background:var(--deep);border-color:var(--ink)}
+.paper .btn.quiet:hover{background:var(--blush)}
+.btn.inv{background:var(--on);color:var(--ink);border-color:var(--on)}
+.btn.inv:hover{background:#fff;border-color:#fff}
+
+/* header */
+.nav{position:sticky;top:0;z-index:20;background:var(--blush);border-bottom:1px solid transparent;transition:border-color .2s var(--ease)}
+.nav.sc,.nav.open{border-bottom-color:var(--line)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--nav)}
+.links{display:flex;align-items:center;gap:8px}
+.links a:not(.btn){padding:8px 12px;border-radius:10px;font-size:15px;font-weight:400;text-decoration:none;transition:background-color .16s var(--ease)}
+.links a:not(.btn):hover{background:var(--deep)}
+.links .btn{margin-left:12px}
+.burger{display:none;width:44px;height:44px;margin-right:-12px;align-items:center;justify-content:center;background:none;border:0;border-radius:10px;cursor:pointer}
+.burger .x{display:none}
+.nav.open .burger .x{display:block}.nav.open .burger .m{display:none}
+.sheet{display:none}
+@media(max-width:759px){
+  .links a:not(.btn){display:none}
+  .links{gap:12px}
+  .burger{display:inline-flex}
+  .sheet{position:absolute;left:0;right:0;top:100%;background:var(--blush);border-bottom:1px solid var(--line);padding:8px var(--pad) 24px}
+  .nav.open .sheet{display:block;animation:rise .24s var(--ease) both}
+  .sheet a{display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:28px;text-transform:uppercase;text-decoration:none;line-height:1}
+  .sheet a .ico{color:var(--faint)}
+}
+@keyframes rise{from{opacity:0;transform:translateY(-6px)}}
+
+/* hero */
+.hero{position:relative;overflow:clip}
+.hero .in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;min-height:clamp(560px,calc(100svh - var(--nav) - 132px),800px);padding-block:48px}
+.hero-copy{grid-column:1/span 5;position:relative;z-index:2}
+.hero h1{font-size:clamp(48px,6.4vw,96px);line-height:.92}
+.hero .lead{margin-top:24px;max-width:30rem;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+@media(max-width:479px){.cta .btn{flex:1 1 auto;padding-inline:20px}}
+.hero-art{grid-column:6/-1;position:relative;display:grid;place-items:center;aspect-ratio:7/5.4}
+.hero-art canvas{position:absolute;left:-24%;top:-22%;width:148%;height:144%;max-width:none;pointer-events:none}
+html:not(.js) .hero-art::before{content:"";position:absolute;inset:4% 2%;border-radius:48%;background:radial-gradient(closest-side,var(--tan-2) 0,var(--tan-2) 55%,transparent)}
+.lockup{position:relative;display:inline-flex;flex-direction:column;align-items:center;color:var(--blush);line-height:.82;user-select:none}
+.lockup b{font-weight:700;font-size:clamp(150px,22.5vw,348px);letter-spacing:-.075em;margin-left:-.07em}
+.lockup span{font-size:clamp(13px,1.75vw,26px);font-weight:400;letter-spacing:.62em;padding-left:.62em;margin-top:.9em;line-height:1}
+@media(max-width:899px){
+  .hero .in{display:block;min-height:0;padding-block:40px 0}
+  .hero h1{font-size:clamp(48px,13vw,80px)}
+  .hero-art{aspect-ratio:auto;height:clamp(300px,82vw,560px);margin-top:8px}
+  .lockup b{font-size:clamp(150px,44vw,330px)}
+  .lockup span{font-size:clamp(13px,3.3vw,24px)}
+}
+/* the only entrance on the page: the copy rises while the tan sprays on */
+html.js .hero-copy>*{opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+html.js.ready .hero-copy>*{opacity:1;transform:none}
+html.js .hero-copy>*:nth-child(2){transition-delay:.06s}
+html.js .hero-copy>*:nth-child(3){transition-delay:.12s}
+
+/* timeline strip */
+.strip{border-block:1px solid var(--line);position:relative;background:var(--blush)}
+.strip ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip li{padding:28px 24px 28px 0}
+.strip li+li{padding-left:24px;border-left:1px solid var(--line)}
+.strip .fig{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.strip b{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}
+.strip .fig span{font-size:14px;font-weight:400;color:var(--faint)}
+.strip p{margin-top:8px;font-size:15px;line-height:1.45}
+@media(max-width:899px){
+  .strip ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip li{padding:20px 16px 20px 0}
+  .strip li+li{padding-left:0;border-left:0}
+  .strip li:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+  .strip li:nth-child(n+3){border-top:1px solid var(--line)}
+  .strip b{font-size:36px}
+  .strip .fig{flex-wrap:wrap;gap:0 8px}
+}
+
+/* section heads */
+.head{display:grid;gap:16px 24px;margin-bottom:48px}
+.head p{max-width:30rem;color:var(--muted)}
+@media(min-width:900px){
+  .head{grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;margin-bottom:64px}
+  .head h2{grid-column:1/span 6}
+  .head p{grid-column:8/-1}
+}
+
+/* menu */
+.menu{border-top:1px solid var(--ink)}
+.item{display:grid;gap:24px;padding-block:32px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom-color:var(--ink)}
+.item h3{font-size:clamp(30px,3vw,40px);line-height:1}
+.item .what p{margin-top:12px;max-width:26rem;color:var(--muted)}
+.item .price{font-family:var(--serif);font-size:clamp(30px,3vw,40px);line-height:1}
+.item .cap{margin-top:12px;font-size:14px;font-weight:400;line-height:1.5;color:var(--muted);max-width:22rem}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:16px}
+@media(min-width:900px){
+  .item{grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);column-gap:48px;padding-block:48px}
+  .buy{flex-direction:column;align-items:flex-end;justify-content:flex-start;gap:24px}
+}
+/* sprayed swatches: the signature */
+.shades{display:flex;gap:4px;margin-left:-12px;margin-top:-12px}
+.shade{display:grid;justify-items:center;gap:4px;padding:8px;border-radius:16px;text-decoration:none;font-size:14px;font-weight:400;transition:background-color .16s var(--ease)}
+.shade:hover{background:var(--deep)}
+.shade canvas,.ramp canvas{background-repeat:no-repeat;background-position:center}
+.shade canvas{width:80px;height:80px}
+html:not(.js) .shade canvas{background-image:radial-gradient(closest-side,var(--c) 58%,transparent)}
+.ramp{max-width:336px;margin-top:-12px}
+.ramp canvas{width:100%;height:80px}
+html:not(.js) .ramp canvas{border-radius:40px;background:linear-gradient(90deg,var(--tan-1),var(--tan-3))}
+.ramp .ticks{display:flex;justify-content:space-between;padding-inline:12px;font-size:14px;font-weight:400}
+
+/* about */
+.about .say{font-size:clamp(36px,5.4vw,80px);line-height:.98}
+.facts{display:grid;gap:24px;margin-top:64px}
+.facts .by{font-size:14px;font-weight:400;color:var(--muted)}
+.facts .by b{display:block;font-weight:500;font-size:16px;color:var(--ink)}
+.facts ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.facts li{padding-block:16px;border-top:1px solid var(--line);font-family:var(--serif);font-size:clamp(24px,2.2vw,30px);text-transform:uppercase;line-height:1}
+@media(min-width:900px){
+  .facts{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;margin-top:96px;align-items:start}
+  .facts .by{grid-column:1/span 3;padding-top:16px}
+  .facts ul{grid-column:4/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* prep and aftercare */
+.cols{display:grid;gap:56px}
+.cols h3{font-size:clamp(26px,2.2vw,30px);line-height:1;padding-bottom:20px;border-bottom:1px solid var(--ink)}
+.steps li{display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:24px;padding-block:20px;border-bottom:1px solid var(--line)}
+.steps .when{font-size:14px;font-weight:400;line-height:1.5;color:var(--faint);padding-top:2px}
+.steps h4{margin:0;font:500 16px/1.5 var(--sans)}
+.steps p{margin-top:4px;color:var(--muted)}
+.steps strong{color:var(--ink)}
+@media(max-width:519px){.steps li{grid-template-columns:1fr}.steps .when{padding:0 0 4px}}
+@media(min-width:1024px){
+  .cols{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px}
+  .steps li{grid-template-columns:1fr}
+  .steps .when{padding:0 0 4px}
+}
+
+/* questions */
+.qa{display:grid;gap:40px}
+.qa .side p{margin-top:16px;color:var(--muted);max-width:20rem}
+@media(min-width:900px){
+  .qa{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+  .qa .side{grid-column:1/span 4;position:sticky;top:calc(var(--nav) + 32px)}
+  .qa .list{grid-column:6/-1}
+}
+.qa .list{border-top:1px solid var(--ink)}
+details{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;padding-block:20px;cursor:pointer;list-style:none;font-weight:500;font-size:clamp(17px,1.4vw,19px);line-height:1.4}
+summary::-webkit-details-marker{display:none}
+summary .ico{color:var(--faint);transition:transform .2s var(--ease),color .16s var(--ease)}
+summary:hover .ico{color:var(--ink)}
+details[open] summary .ico{transform:rotate(45deg);color:var(--ink)}
+details p{padding:0 44px 24px 0;max-width:38rem;color:var(--muted)}
+details[open] p{animation:rise .3s var(--ease) both}
+
+/* visit */
+.visit{display:grid;gap:40px}
+.visit .side p{margin-top:16px;color:var(--muted);max-width:20rem}
+.visit .info{display:grid;gap:32px}
+.visit h3{font:400 14px/1.5 var(--sans);color:var(--faint);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.visit address{font-style:normal}
+.hours{border-collapse:collapse;width:100%}
+.hours th{text-align:left;font-weight:300;padding:0 16px 4px 0;white-space:nowrap}
+.hours td{text-align:right;white-space:nowrap;padding:0 0 4px}
+.hours tr.today th,.hours tr.today td{font-weight:500}
+.contact li+li{margin-top:4px}
+@media(min-width:720px){.visit .info{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1.15fr);column-gap:40px}}
+@media(min-width:1024px){
+  .visit{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+  .visit .side{grid-column:1/span 4}
+  .visit .info{grid-column:5/-1}
+}
+
+/* close and footer */
+.dark{background:var(--ink);color:var(--on)}
+.close .in{display:grid;gap:32px}
+.close h2{font-size:clamp(64px,11.5vw,184px);line-height:.86}
+.close .go{display:grid;gap:24px;justify-items:start}
+.close .go p{max-width:24rem;color:var(--on-muted)}
+@media(min-width:900px){
+  .close .in{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+  .close h2{grid-column:1/span 8}
+  .close .go{grid-column:9/-1;padding-bottom:12px}
+}
+.foot{border-top:1px solid var(--line-dark)}
+.foot .in{display:grid;gap:32px;padding-block:40px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.foot nav a,.foot .legal a{text-decoration:none;font-size:14px;font-weight:400;transition:color .16s var(--ease)}
+.foot nav a{padding-block:12px}
+.foot nav a:hover,.foot .legal a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.foot .legal{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;font-weight:400;color:var(--on-muted);padding-top:24px;border-top:1px solid var(--line-dark)}
+.foot .legal a{font-size:13px;color:var(--on)}
+.foot .note{max-width:44rem}
+@media(min-width:900px){
+  .foot .top{display:flex;align-items:center;justify-content:space-between;gap:32px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html.js .hero-copy>*{opacity:1;transform:none}
+}
+@media print{
+  .nav,.close,.foot,.hero-art,.skip,.cta,.buy .btn{display:none}
+  body,.paper{background:#fff}
+  .band{padding-block:32px}
+  html.js .hero-copy>*{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<script>
-(function(){
-  var d=document.documentElement, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  d.classList.add('js');
-  var seen=false;try{seen=sessionStorage.getItem('1317intro')==='1'}catch(e){}
-  setTimeout(function(){d.classList.add('ready')},3500);
-  if(still||seen){d.classList.add('noint');return}
-  try{sessionStorage.setItem('1317intro','1')}catch(e){}
-  d.classList.add('int');
-  setTimeout(function(){d.classList.remove('int');d.classList.add('ready')},3500);
-})();
-</script>
-<header class="nav"><div class="in">
-  <a class="mark" href="#top" aria-label="1317 spray tans, home"><b>1317</b><span>spray tans</span></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav"><div class="in">
+  <a class="mark" href="#top" aria-label="1317 Spray Tans, home"><b>1317</b><span>spray tans</span></a>
   <nav class="links" aria-label="Main">
-    <a href="#menu">menu</a><a href="#prep" class="hide">prep</a><a href="#faq" class="hide">faq</a><a href="#visit">visit</a>
+    <a href="#menu">Menu</a><a href="#prep">Prep</a><a href="#faq">FAQ</a><a href="#visit">Visit</a>
     <a class="btn sm" href="book/">Book now</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">
+      <svg class="ico m" aria-hidden="true"><use href="#i-menu"/></svg><svg class="ico x" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
   </nav>
-</div></header>
+</div>
+<nav class="sheet" id="sheet" aria-label="Sections">
+  <a href="#menu">Menu <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a href="#prep">Prep <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a href="#faq">FAQ <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a href="#visit">Visit <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+</nav>
+</header>
 
-<main id="top">
-<section class="in hero">
-  <div class="words">
-    <div class="lock" aria-label="1317 spray tans"><b>1317</b><span>spray tans</span></div>
-    <h1>A tan that looks like your own</h1>
-    <p class="l">All natural, vegan spray tans by appointment, using SJOLIE's Luxury Sunless line. Choose Luxe for a longer-lasting tan, or Rapid for a sun-kissed glow in just a few hours.</p>
-    <div class="cta"><a class="btn" href="book/">Book your tan <span class="ar" aria-hidden="true">→</span></a><a class="txt" href="#menu">See the menu</a></div>
+<main id="main">
+<span id="top"></span>
+
+<section class="hero" aria-labelledby="h-hero"><div class="in">
+  <div class="hero-copy">
+    <h1 class="display" id="h-hero">A tan that looks like your own</h1>
+    <p class="lead">All natural, vegan spray tans by appointment, with SJOLIE's Luxury Sunless line</p>
+    <div class="cta">
+      <a class="btn" href="book/">Book your tan <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn quiet" href="#menu">See the menu</a>
+    </div>
   </div>
-  <div class="pic" aria-hidden="true">
-    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid meet" class="cards">
-      <!-- back card: ink -->
-      <g class="fan f3" style="--r:14deg"><g transform="rotate(-14 200 460)">
-        <rect x="95" y="110" width="210" height="330" fill="var(--ink)"/>
-        <text class="k" x="0" y="0" fill="var(--on)" transform="translate(112 300) rotate(-90)">by appointment only</text>
-      </g></g>
-      <!-- middle card: paper -->
-      <g class="fan f2" style="--r:4deg"><g transform="rotate(-4 200 460)">
-        <rect x="95" y="110" width="210" height="330" fill="var(--paper)" stroke="var(--ink)" stroke-width="1"/>
-        <text class="k" x="112" y="140" fill="var(--muted)">no. 0001</text>
-        <g stroke="var(--line)" stroke-width="1"><line x1="118" y1="200" x2="282" y2="200"/><line x1="118" y1="238" x2="282" y2="238"/><line x1="118" y1="276" x2="282" y2="276"/><line x1="118" y1="314" x2="282" y2="314"/></g>
-      </g></g>
-      <!-- front card: blush-deep appointment card -->
-      <g class="fan f1" style="--r:-6deg"><g transform="rotate(6 200 460)">
-        <rect x="95" y="110" width="210" height="330" fill="var(--deep)" stroke="var(--ink)" stroke-width="1.2"/>
-        <circle cx="200" cy="140" r="7" fill="var(--blush)" stroke="var(--ink)" stroke-width=".8"/>
-        <text class="k" x="200" y="180" text-anchor="middle">your appointment</text>
-        <text class="t" x="200" y="226" text-anchor="middle">Luxe tan</text>
-        <g class="row"><text class="k" x="118" y="278">date</text><text class="v" x="282" y="278" text-anchor="end">sat 12.12</text><line x1="118" y1="288" x2="282" y2="288"/></g>
-        <g class="row"><text class="k" x="118" y="318">time</text><text class="v" x="282" y="318" text-anchor="end">10:30 am</text><line x1="118" y1="328" x2="282" y2="328"/></g>
-        <g class="row"><text class="k" x="118" y="358">shade</text><text class="v" x="282" y="358" text-anchor="end">matched</text><line x1="118" y1="368" x2="282" y2="368"/></g>
-        <text class="m" x="200" y="420" text-anchor="middle">1317</text>
-      </g></g>
-    </svg>
+  <div class="hero-art" aria-hidden="true">
+    <canvas id="spray"></canvas>
+    <div class="lockup"><b>1317</b><span>spray tans</span></div>
   </div>
-</section>
+</div></section>
 
-<div class="strip"><div class="in">
-  <div><b>100%</b><span>natural, vegan and cruelty free</span></div>
-  <div><b>3–6</b><span>hours until your first rinse</span></div>
-  <div><b>12–24</b><span>hours before: exfoliate and shave</span></div>
-</div></div>
+<section class="strip" aria-label="Your tan at a glance"><div class="in"><ul>
+  <li><div class="fig"><b class="num">12–24</b><span>hours before</span></div><p>Exfoliate and shave</p></li>
+  <li><div class="fig"><b class="num">3–6</b><span>hours after</span></div><p>First rinse, water only</p></li>
+  <li><div class="fig"><b class="num">24</b><span>hours after</span></div><p>No sweat, no hair wash</p></li>
+  <li><div class="fig"><b class="num">1</b><span>week on</span></div><p>Exfoliate lightly for an even fade</p></li>
+</ul></div></section>
 
-<section class="band" id="menu"><div class="in">
-  <div class="head"><h2>The menu</h2><p class="muted">We use all natural, paraben and cruelty free, vegan tanning products from SJOLIE's Luxury Sunless line.</p></div>
+<section class="band" id="menu" aria-labelledby="h-menu"><div class="in">
+  <div class="head">
+    <h2 class="display" id="h-menu">The menu</h2>
+    <p>Choose Luxe for a longer-lasting tan, or Rapid for a sun-kissed glow in just a few hours</p>
+  </div>
   <div class="menu">
-    <div class="item"><h3>Luxe spray tan</h3><span class="pr">$45</span><p class="meta">longer-lasting · smoother fade</p><p>A premium formula with longer-lasting results, deeper hydration, and a smoother fade for an elevated tanning experience.</p></div>
-    <div class="item"><h3>Rapid spray tan</h3><span class="pr">$45</span><p class="meta">no shade to pick · develops in hours</p><p>A fast-developing formula that leaves a natural, sun-kissed glow in just a few hours. You don't need to pick a shade: it develops for as long as you leave it on, so three hours leaves you more tan than one.</p></div>
-    <div class="item grp"><h3>On-site group tans</h3><span class="pr">Inquire</span><p class="meta">parties · events · large groups</p><p>For large groups, we offer on-site tanning at a convenient location of your choice. For large party inquiries, email <a href="mailto:1317spraytans@gmail.com">1317spraytans@gmail.com</a>.</p></div>
+    <article class="item">
+      <div class="what">
+        <h3 class="display">Luxe spray tan</h3>
+        <p>A premium formula with longer-lasting results, deeper hydration and a smoother fade</p>
+      </div>
+      <div class="how">
+        <div class="shades">
+          <a class="shade" href="book/?tan=luxe&amp;shade=light" aria-label="Book Luxe in the light shade"><canvas data-dot="0" style="--c:var(--tan-1)"></canvas>Light</a>
+          <a class="shade" href="book/?tan=luxe&amp;shade=medium" aria-label="Book Luxe in the medium shade"><canvas data-dot=".5" style="--c:var(--tan-2)"></canvas>Medium</a>
+          <a class="shade" href="book/?tan=luxe&amp;shade=dark" aria-label="Book Luxe in the dark shade"><canvas data-dot="1" style="--c:var(--tan-3)"></canvas>Dark</a>
+        </div>
+        <p class="cap">Pick your shade when you book, or decide together at your appointment</p>
+      </div>
+      <div class="buy">
+        <span class="price num" data-sample>$45</span>
+        <a class="btn quiet sm" href="book/?tan=luxe">Book Luxe</a>
+      </div>
+    </article>
+    <article class="item">
+      <div class="what">
+        <h3 class="display">Rapid spray tan</h3>
+        <p>A fast-developing formula that leaves a natural, sun-kissed glow in just a few hours</p>
+      </div>
+      <div class="how">
+        <div class="ramp">
+          <canvas data-ramp role="img" aria-label="The tan deepens from light after one hour to darker after three"></canvas>
+          <div class="ticks num"><span>1 hour</span><span>3 hours</span></div>
+        </div>
+        <p class="cap">No shade to pick. It develops for as long as you leave it on, so three hours leaves you more tan than one</p>
+      </div>
+      <div class="buy">
+        <span class="price num" data-sample>$45</span>
+        <a class="btn quiet sm" href="book/?tan=rapid">Book Rapid</a>
+      </div>
+    </article>
+    <article class="item">
+      <div class="what">
+        <h3 class="display">On-site group tans</h3>
+        <p>For large groups, we offer on-site tanning at a convenient location of your choice</p>
+      </div>
+      <div class="how">
+        <p class="cap" style="margin-top:0">Parties, events and large groups. For inquiries, email <a class="link" href="mailto:1317spraytans@gmail.com">1317spraytans@gmail.com</a></p>
+      </div>
+      <div class="buy">
+        <span class="price">Inquire</span>
+        <a class="btn quiet sm" href="mailto:1317spraytans@gmail.com?subject=Group%20tan%20inquiry">Email the studio</a>
+      </div>
+    </article>
   </div>
-  <div class="shades">
-    <div class="sw" aria-hidden="true"><figure><i style="background:#e9bf9c"></i>light</figure><figure><i style="background:#c99068"></i>medium</figure><figure><i style="background:#a8714a"></i>dark</figure></div>
-    <p class="muted">Booking Luxe? Pick your shade when you book, or choose "not sure" and decide together at your appointment. Rapid has no shade to pick.</p>
-  </div>
-  <p class="fine">Prices are samples, to be confirmed by 1317.</p>
 </div></section>
 
-<section class="band about" id="about"><div class="in ab">
-  <div class="big" aria-label="Since 2023"><small>since</small>2023</div>
-  <div>
-    <p class="lead">1317 is a small studio that does one thing: natural, even spray tans with all natural, vegan products.</p>
-    <p class="muted">Appointments are one-on-one and unhurried. We talk through the shade, tan you in a clean private room, and send you home with simple aftercare so it develops evenly and fades softly.</p>
-    <p class="fine">Sample copy and year. Replace with the owners' own story and a photo of the studio.</p>
+<section class="band paper about" id="about" aria-labelledby="h-about"><div class="in">
+  <h2 class="display say" id="h-about">1317 is a small studio that does one thing: natural, even spray tans</h2>
+  <div class="facts">
+    <p class="by">What goes on your skin <b>SJOLIE Luxury Sunless</b></p>
+    <ul>
+      <li>All natural</li><li>Paraben free</li><li>Cruelty free</li><li>Vegan</li>
+    </ul>
   </div>
 </div></section>
 
-<section class="band" id="prep"><div class="in">
-  <div class="head"><h2>Before and after</h2><p class="muted">Follow these steps so your tan develops evenly and lasts.</p></div>
+<section class="band" id="prep" aria-labelledby="h-prep"><div class="in">
+  <div class="head">
+    <h2 class="display" id="h-prep">Before and after</h2>
+    <p>Follow these steps so your tan develops evenly and lasts</p>
+  </div>
   <div class="cols">
-    <div><h3>Before your appointment</h3><ol class="tl">
-      <li><b>Exfoliate</b><span>Thoroughly exfoliate your skin 12–24 hours before your appointment to remove dead skin cells. Focus on rough areas like elbows, knees and ankles. Use a gentle, oil-free exfoliator to ensure an even tan. <strong>Do not use Dove.</strong></span></li>
-      <li><b>Shave or wax</b><span>Finish any shaving or waxing at least 12–24 hours before your tan, so pores can close and you avoid dark spots.</span></li>
-      <li><b>Skip moisturizer and makeup</b><span>On the day of your appointment, avoid lotions, oils, deodorants and makeup. They create a barrier and affect how the tan develops.</span></li>
-      <li><b>Wear loose clothing</b><span>Wear dark, loose-fitting clothes and flip-flops so the tan doesn't rub off on anything tight. <strong>Do not wear any jewelry.</strong></span></li>
-      <li><b>Stay hydrated</b><span>Drink plenty of water in the days before your appointment to keep your skin hydrated from the inside out.</span></li>
-    </ol></div>
-    <div><h3>After your appointment</h3><ol class="tl">
-      <li><b>First rinse</b><span>Your first rinse is between 3 and 6 hours after, depending on whether you got a Rapid or standard tan. Use lukewarm water, with no soap, shampoo or scrubbing. <strong>No Dove.</strong></span></li>
-      <li><b>Hair</b><span>Don't wash your hair for 24 hours. Give your tan time to develop and set, or it can streak or wash away.</span></li>
-      <li><b>Moisturize daily</b><span>Keep your skin moisturized to make your tan last. Use a tan-friendly moisturizer for an even fade.</span></li>
-      <li><b>Avoid sweating</b><span>For the first 24 hours, avoid anything that makes you sweat, like exercise. Sweat can cause streaking.</span></li>
-      <li><b>Gentle cleansing</b><span>Shower with a gentle, sulfate-free body wash and pat your skin dry instead of rubbing. <strong>No Dove.</strong></span></li>
-      <li><b>Chlorine and saltwater</b><span>Keep pools, hot tubs and the ocean to a minimum, since chlorine and salt fade a tan faster. On vacation? Just moisturize daily and stay hydrated.</span></li>
-      <li><b>Shaving</b><span>Wait at least 24–48 hours. Use a new, sharp razor with light strokes: it cuts less into your skin and takes off less tan. Cetaphil body wash works well, and a little goes a long way.</span></li>
-      <li><b>After one week</b><span>As your tan starts to fade, exfoliate lightly for an even fade and to prep your skin for your next tan.</span></li>
-    </ol></div>
+    <div>
+      <h3 class="display">Before your appointment</h3>
+      <ol class="steps">
+        <li><span class="when num">12–24 hours before</span><div><h4>Exfoliate</h4><p>Thoroughly exfoliate your skin to remove dead skin cells. Focus on rough areas like elbows, knees and ankles. Use a gentle, oil-free exfoliator to ensure an even tan. <strong>Do not use Dove.</strong></p></div></li>
+        <li><span class="when num">12–24 hours before</span><div><h4>Shave or wax</h4><p>Finish any shaving or waxing at least 12–24 hours before your tan, so pores can close and you avoid dark spots.</p></div></li>
+        <li><span class="when">Day of</span><div><h4>Skip moisturizer and makeup</h4><p>Avoid lotions, oils, deodorants and makeup. They create a barrier and affect how the tan develops.</p></div></li>
+        <li><span class="when">Day of</span><div><h4>Wear loose clothing</h4><p>Wear dark, loose-fitting clothes and flip-flops so the tan doesn't rub off on anything tight. <strong>Do not wear any jewelry.</strong></p></div></li>
+        <li><span class="when">Days before</span><div><h4>Stay hydrated</h4><p>Drink plenty of water to keep your skin hydrated from the inside out.</p></div></li>
+      </ol>
+    </div>
+    <div>
+      <h3 class="display">The first two days</h3>
+      <ol class="steps">
+        <li><span class="when num">3–6 hours after</span><div><h4>First rinse</h4><p>Your first rinse is between 3 and 6 hours after, depending on whether you got a Rapid or standard tan. Use lukewarm water, with no soap, shampoo or scrubbing. <strong>No Dove.</strong></p></div></li>
+        <li><span class="when num">First 24 hours</span><div><h4>Hair</h4><p>Don't wash your hair for 24 hours. Give your tan time to develop and set, or it can streak or wash away.</p></div></li>
+        <li><span class="when num">First 24 hours</span><div><h4>Avoid sweating</h4><p>Avoid anything that makes you sweat, like exercise. Sweat can cause streaking.</p></div></li>
+        <li><span class="when num">After 24–48 hours</span><div><h4>Shaving</h4><p>Wait at least 24–48 hours. Use a new, sharp razor with light strokes: it cuts less into your skin and takes off less tan. Cetaphil body wash works well, and a little goes a long way.</p></div></li>
+      </ol>
+    </div>
+    <div>
+      <h3 class="display">While your tan lasts</h3>
+      <ol class="steps">
+        <li><span class="when">Every day</span><div><h4>Moisturize daily</h4><p>Keep your skin moisturized to make your tan last. Use a tan-friendly moisturizer for an even fade.</p></div></li>
+        <li><span class="when">Every shower</span><div><h4>Gentle cleansing</h4><p>Shower with a gentle, sulfate-free body wash and pat your skin dry instead of rubbing. <strong>No Dove.</strong></p></div></li>
+        <li><span class="when">While it lasts</span><div><h4>Chlorine and saltwater</h4><p>Keep pools, hot tubs and the ocean to a minimum, since chlorine and salt fade a tan faster. On vacation? Just moisturize daily and stay hydrated.</p></div></li>
+        <li><span class="when num">After one week</span><div><h4>Light exfoliation</h4><p>As your tan starts to fade, exfoliate lightly for an even fade and to prep your skin for your next tan.</p></div></li>
+      </ol>
+    </div>
   </div>
 </div></section>
 
-<section class="band" id="faq" style="padding-top:0"><div class="in">
-  <div class="head"><h2>Questions</h2></div>
-  <div class="faq">
-    <details><summary>What products do you use?</summary><p>All natural, paraben and cruelty free, vegan tanning products from SJOLIE's Luxury Sunless line.</p></details>
-    <details><summary>What's the difference between Luxe and Rapid?</summary><p>Luxe is a premium formula with longer-lasting results, deeper hydration and a smoother fade. Rapid develops fast, giving a natural, sun-kissed glow in just a few hours.</p></details>
-    <details><summary>Do I need to pick a shade?</summary><p>Not for a Rapid tan. It develops for as long as you leave it on, so three hours leaves you more tan than one. For Luxe, you can pick a shade when you book, or decide at your appointment.</p></details>
-    <details><summary>When do I rinse?</summary><p>Between 3 and 6 hours after your appointment, depending on whether you got a Rapid or standard tan. Use lukewarm water only, with no soap, shampoo or scrubbing.</p></details>
-    <details><summary>Can I work out or swim after?</summary><p>Avoid sweating for the first 24 hours. After that, keep pools, hot tubs and the ocean to a minimum, since chlorine and salt fade a tan faster.</p></details>
-    <details><summary>Do you tan groups?</summary><p>Yes. For large groups, we offer on-site tanning at a location of your choice. Email <a href="mailto:1317spraytans@gmail.com">1317spraytans@gmail.com</a> for party inquiries.</p></details>
+<section class="band" id="faq" aria-labelledby="h-faq" style="padding-top:0"><div class="in qa">
+  <div class="side">
+    <h2 class="display" id="h-faq">Questions</h2>
+    <p>Something else on your mind? Email <a class="link" href="mailto:1317spraytans@gmail.com">1317spraytans@gmail.com</a></p>
+  </div>
+  <div class="list">
+    <details name="faq"><summary>What products do you use?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>All natural, paraben and cruelty free, vegan tanning products from SJOLIE's Luxury Sunless line.</p></details>
+    <details name="faq"><summary>What's the difference between Luxe and Rapid?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Luxe is a premium formula with longer-lasting results, deeper hydration and a smoother fade. Rapid develops fast, giving a natural, sun-kissed glow in just a few hours.</p></details>
+    <details name="faq"><summary>Do I need to pick a shade?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Not for a Rapid tan. It develops for as long as you leave it on, so three hours leaves you more tan than one. For Luxe, you can pick a shade when you book, or decide at your appointment.</p></details>
+    <details name="faq"><summary>When do I rinse?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Between 3 and 6 hours after your appointment, depending on whether you got a Rapid or standard tan. Use lukewarm water only, with no soap, shampoo or scrubbing.</p></details>
+    <details name="faq"><summary>Can I work out or swim after?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Avoid sweating for the first 24 hours. After that, keep pools, hot tubs and the ocean to a minimum, since chlorine and salt fade a tan faster.</p></details>
+    <details name="faq"><summary>Do you tan groups?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. For large groups, we offer on-site tanning at a location of your choice. Email <a class="link" href="mailto:1317spraytans@gmail.com">1317spraytans@gmail.com</a> for party inquiries.</p></details>
   </div>
 </div></section>
 
-<section class="band about" id="visit"><div class="in">
-  <div class="head"><h2>Visit</h2><p class="muted">By appointment only, so we're never running behind. Book online or send a message.</p></div>
-  <div class="vis">
-    <div><h3>Studio</h3><p>1317 Spray Tans<br>123 Main Street, Suite 2<br>Your City, ST 00000</p></div>
-    <div><h3>Hours</h3><div class="hrs"><span>Monday</span><span>12–7 PM</span><span>Tuesday to Friday</span><span>10 AM–8 PM</span><span>Saturday</span><span>9 AM–3 PM</span><span>Sunday</span><span>11 AM–4 PM</span></div></div>
-    <div><h3>Contact</h3><p><a href="mailto:1317spraytans@gmail.com">1317spraytans@gmail.com</a><br>(555) 013-1317<br>Instagram @1317spraytans</p></div>
+<section class="band paper" id="visit" aria-labelledby="h-visit"><div class="in visit">
+  <div class="side">
+    <h2 class="display" id="h-visit">Visit</h2>
+    <p>By appointment only. Book online or send a message.</p>
   </div>
-  <p class="fine">Sample address, hours, phone and Instagram, to be replaced with 1317's own.</p>
+  <div class="info">
+    <div>
+      <h3>Studio</h3>
+      <address data-sample>1317 Spray Tans<br>123 Main Street, Suite 2<br>Your City, ST 00000</address>
+    </div>
+    <div>
+      <h3>Hours</h3>
+      <table class="hours num" data-sample><tbody>
+        <tr data-days="1"><th scope="row">Monday</th><td>12–7 PM</td></tr>
+        <tr data-days="2 3 4 5"><th scope="row">Tuesday to Friday</th><td>10 AM–8 PM</td></tr>
+        <tr data-days="6"><th scope="row">Saturday</th><td>9 AM–3 PM</td></tr>
+        <tr data-days="0"><th scope="row">Sunday</th><td>11 AM–4 PM</td></tr>
+      </tbody></table>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul class="contact">
+        <li><a class="link" href="mailto:1317spraytans@gmail.com">1317spraytans@gmail.com</a></li>
+        <li data-sample>Instagram @1317spraytans</li>
+      </ul>
+    </div>
+  </div>
 </div></section>
 
-<section class="band close"><div class="in">
-  <h2>Book your tan</h2>
-  <p style="max-width:44ch">Open times come straight from the studio calendar. Pick one and you're in.</p>
-  <a class="btn inv" href="book/">See open times <span class="ar" aria-hidden="true">→</span></a>
+<section class="band dark close" aria-labelledby="h-close"><div class="in">
+  <h2 class="display" id="h-close">Book your tan</h2>
+  <div class="go">
+    <p>Open times come straight from the studio calendar. Pick one and you're in.</p>
+    <a class="btn inv" href="book/">See open times <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
 </div></section>
 </main>
-<footer class="foot"><div class="in">
-  <a class="mark" href="#top" aria-label="1317 spray tans, back to top" style="text-decoration:none"><b>1317</b><span>spray tans</span></a>
-  <span>© 2026 1317 Spray Tans</span>
-  <span>Site by Virgo Digital</span>
+
+<footer class="foot dark"><div class="in">
+  <div class="top">
+    <a class="mark" href="#top" aria-label="1317 Spray Tans, back to top"><b>1317</b><span>spray tans</span></a>
+    <nav aria-label="Footer">
+      <a href="#menu">Menu</a><a href="#prep">Prep</a><a href="#faq">FAQ</a><a href="#visit">Visit</a><a href="book/">Book</a><a href="mailto:1317spraytans@gmail.com">1317spraytans@gmail.com</a>
+    </nav>
+  </div>
+  <div class="legal">
+    <span>© 2026 1317 Spray Tans</span>
+    <span class="note">Preview. Prices, address, hours and Instagram are placeholders until 1317 confirms them</span>
+    <span>Site by <a href="https://virgo-digital.com">Virgo Digital</a></span>
+  </div>
 </div></footer>
 
 <script>
 (function(){
-var d=document.documentElement, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function ready(){d.classList.add('ready')}
-try{
-  if(d.classList.contains('int')) intro();
-  else requestAnimationFrame(function(){requestAnimationFrame(ready)});
-}catch(e){d.classList.remove('int');ready()}
+'use strict';
+var root=document.documentElement;
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function intro(){
-  var el=document.createElement('div');el.id='intro';
-  el.innerHTML='<canvas></canvas><div class="w" aria-hidden="true"><b data-t="1317">1317</b><span>spray tans</span></div><button type="button">skip</button>';
-  document.body.prepend(el);
-  var cv=el.querySelector('canvas'),ctx=cv.getContext('2d'),b=el.querySelector('b');
-  var W,H,dpr=Math.min(window.devicePixelRatio||1,2);
-  function size(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-  size();addEventListener('resize',size);
-  var P=[],t0=performance.now(),last=t0,START=150,DUR=1150,done=false,raf;
-  // matches the CSS sweep: cubic-bezier(.45,0,.35,1), close enough for the mist to ride the edge
-  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
-  function frame(now){
-    var t=now-t0,dt=Math.min(now-last,40)/16.7;last=now;
-    var r=b.getBoundingClientRect();
-    if(t>START-60&&t<START+DUR+80){
-      var k=Math.min(Math.max((t-START)/DUR,0),1), ex=r.left+r.width*(-.25+1.5*ease(k));
-      for(var i=0;i<16;i++){
-        P.push({x:ex+(Math.random()-.5)*36,y:r.top-r.height*.2+Math.random()*r.height*1.4,
-          vx:Math.random()*.7+.15,vy:(Math.random()-.5)*.6,age:0,max:450+Math.random()*750,
-          rad:Math.random()*1.5+.35,c:Math.random()<.72?'17,17,17':'222,150,192'});
-      }
+/* header: hairline once the page scrolls, and the small-screen menu */
+var nav=document.getElementById('nav'), burger=nav.querySelector('.burger');
+function onScroll(){nav.classList.toggle('sc',scrollY>8)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+function setMenu(open){
+  nav.classList.toggle('open',open);
+  burger.setAttribute('aria-expanded',open);
+  burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+}
+burger.addEventListener('click',function(){setMenu(!nav.classList.contains('open'))});
+nav.querySelector('.sheet').addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);burger.focus()}});
+matchMedia('(min-width:760px)').addEventListener('change',function(){setMenu(false)});
+
+/* today's row in the hours table */
+var today=String(new Date().getDay());
+document.querySelectorAll('.hours tr').forEach(function(tr){
+  if(tr.dataset.days.split(' ').indexOf(today)>-1){tr.classList.add('today');tr.querySelector('th').insertAdjacentHTML('beforeend','<span class="sr"> (today)</span>')}
+});
+
+/* ---------- spray ----------
+   Airbrushed pigment drawn once per size: a soft body, then loose droplets that thin out at the fringe.
+   Everything is seeded, so the picture is the same on every visit. */
+var TAN=[[233,191,156],[201,144,104],[168,113,74]];
+function tone(u){
+  u=Math.min(1,Math.max(0,u))*(TAN.length-1);
+  var i=Math.min(TAN.length-2,Math.floor(u)),t=u-i,a=TAN[i],b=TAN[i+1];
+  return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+}
+function prng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function paint(w,h,dpr,strokes,toneAt,seed,grain){
+  var R=prng(seed);
+  function gauss(){var u=0,v=0;while(!u)u=R();while(!v)v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v)}
+  var F=document.createElement('canvas');F.width=Math.round(w*dpr);F.height=Math.round(h*dpr);
+  var f=F.getContext('2d');
+  // body, painted small and scaled up so it stays soft
+  var q=.2,B=document.createElement('canvas');B.width=Math.ceil(w*q);B.height=Math.ceil(h*q);
+  var b=B.getContext('2d');
+  strokes.forEach(function(s){
+    var len=Math.hypot(s.x2-s.x1,s.y2-s.y1),n=Math.max(5,Math.ceil(len/(s.s*.26)));
+    for(var i=0;i<=n;i++){
+      var t=i/n,x=s.x1+(s.x2-s.x1)*t+gauss()*s.s*.12,y=s.y1+(s.y2-s.y1)*t+gauss()*s.s*.12;
+      var c=toneAt(x,y),k='rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+',',r=s.s*1.4*q;
+      var g=b.createRadialGradient(x*q,y*q,0,x*q,y*q,r);
+      g.addColorStop(0,k+'.5)');g.addColorStop(.45,k+'.3)');g.addColorStop(.72,k+'.1)');g.addColorStop(1,k+'0)');
+      b.fillStyle=g;b.fillRect(x*q-r,y*q-r,r*2,r*2);
     }
-    ctx.clearRect(0,0,W,H);
-    for(var j=P.length-1;j>=0;j--){
-      var p=P[j];p.age+=16.7*dt;p.x+=p.vx*dt;p.y+=(p.vy+.06)*dt;
-      if(p.age>p.max){P.splice(j,1);continue}
-      ctx.fillStyle='rgba('+p.c+','+((1-p.age/p.max)*.38).toFixed(3)+')';
-      ctx.beginPath();ctx.arc(p.x,p.y,p.rad,0,6.2832);ctx.fill();
+  });
+  f.imageSmoothingQuality='high';f.drawImage(B,0,0,F.width,F.height);
+  // droplets, bucketed by colour so the canvas changes fill only a few dozen times
+  var buckets={};
+  strokes.forEach(function(s){
+    var len=Math.hypot(s.x2-s.x1,s.y2-s.y1),count=Math.round((len+s.s*2)*s.s*grain);
+    var dx=len?(s.x2-s.x1)/len:1,dy=len?(s.y2-s.y1)/len:0;
+    for(var i=0;i<count;i++){
+      var far=R()<.24,sp=s.s*(far?1.42:.8);
+      var along=R()*len+gauss()*sp*(len?.5:1),across=gauss()*sp;
+      var x=s.x1+dx*along-dy*across,y=s.y1+dy*along+dx*across;
+      if(x<0||y<0||x>w||y>h)continue;
+      var c=toneAt(x,y),u=R(),rad=.3+u*u*u*(far?1.15:.85),al=far?(R()<.5?.46:.3):(R()<.5?.3:.18);
+      var key=(c[0]*.84>>3)+','+(c[1]*.8>>3)+','+(c[2]*.76>>3)+','+al;
+      (buckets[key]||(buckets[key]=[])).push(x,y,rad);
     }
-    if(!done)raf=requestAnimationFrame(frame);
-  }
-  raf=requestAnimationFrame(frame);
-  function end(){
-    if(done)return;done=true;
-    el.classList.add('out');d.classList.remove('int');ready();
-    ['keydown','wheel','touchstart'].forEach(function(e){removeEventListener(e,end)});
-    setTimeout(function(){cancelAnimationFrame(raf);el.remove()},700);
-  }
-  setTimeout(end,1950);
-  el.addEventListener('click',end);
-  ['keydown','wheel','touchstart'].forEach(function(e){addEventListener(e,end,{passive:true})});
+  });
+  f.setTransform(dpr,0,0,dpr,0,0);
+  Object.keys(buckets).forEach(function(key){
+    var p=key.split(','),a=buckets[key];
+    f.fillStyle='rgba('+(p[0]<<3)+','+(p[1]<<3)+','+(p[2]<<3)+','+p[3]+')';
+    f.beginPath();
+    for(var i=0;i<a.length;i+=3){
+      if(a[i+2]<.7)f.rect(a[i]-a[i+2],a[i+1]-a[i+2],a[i+2]*2,a[i+2]*2);
+      else{f.moveTo(a[i]+a[i+2],a[i+1]);f.arc(a[i],a[i+1],a[i+2],0,6.2832)}
+    }
+    f.fill();
+  });
+  return F;
+}
+function fit(cv){
+  var r=cv.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
+  return {w:r.width,h:r.height,dpr:dpr,left:r.left,top:r.top};
 }
 
-// sections rise in as they scroll into view
-var sel='.strip .in>div,.head,.item,.shades,.ab>*,.cols h3,.tl li,details,.vis>div,.close .in>*';
-if('IntersectionObserver' in window&&!still){
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
-  document.querySelectorAll(sel).forEach(function(el){
-    var sib=Array.prototype.filter.call(el.parentElement.children,function(c){return c.matches(sel)});
-    el.style.setProperty('--i',Math.min(sib.indexOf(el),6));el.setAttribute('data-r','');io.observe(el);
+/* small swatches in the menu */
+function swatches(){
+  document.querySelectorAll('canvas[data-dot]').forEach(function(cv,i){
+    var m=fit(cv);if(!m.w)return;
+    var c=tone(+cv.dataset.dot),s=m.w*.25;
+    var F=paint(m.w,m.h,m.dpr,[{x1:m.w/2,y1:m.h/2,x2:m.w/2,y2:m.h/2,s:s}],function(){return c},31+i,.7);
+    cv.getContext('2d').drawImage(F,0,0);
+  });
+  document.querySelectorAll('canvas[data-ramp]').forEach(function(cv){
+    var m=fit(cv);if(!m.w)return;
+    var s=m.h*.25,x1=s*2,x2=m.w-s*2;
+    var F=paint(m.w,m.h,m.dpr,[{x1:x1,y1:m.h/2,x2:x2,y2:m.h/2,s:s}],function(x){return tone((x-x1)/(x2-x1))},47,.7);
+    cv.getContext('2d').drawImage(F,0,0);
   });
 }
 
-// a soft shadow under the header once the page scrolls
-var nav=document.querySelector('.nav');
-function onS(){nav.classList.toggle('sc',scrollY>8)}
-addEventListener('scroll',onS,{passive:true});onS();
+/* the hero: five passes of the gun over the wordmark, which stays unsprayed */
+var cv=document.getElementById('spray'),ctx=cv.getContext('2d'),raf=0,played=false;
+function hero(animate){
+  cancelAnimationFrame(raf);
+  var m=fit(cv);if(!m.w)return;
+  var w=m.w,h=m.h,box=cv.parentElement.querySelector('.lockup').getBoundingClientRect();
+  var x0=box.left-m.left,y0=box.top-m.top,bw=box.width,bh=box.height;
+  var passes=5,top=y0-bh*.1,bottom=y0+bh*1.1,gap=(bottom-top)/(passes-1),s=gap*.6,R=prng(13);
+  var strokes=[];
+  for(var i=0;i<passes;i++){
+    var y=top+gap*i,tilt=(R()-.5)*gap*.6,inset=(i===0||i===passes-1?.07:0)*bw;
+    strokes.push({x1:x0-bw*.03+inset+(R()-.5)*bw*.16,y1:y-tilt,x2:x0+bw*1.03-inset+(R()-.5)*bw*.16,y2:y+tilt,s:s*(.9+R()*.2)});
+  }
+  var F=paint(w,h,m.dpr,strokes,function(x,y){
+    return tone(.24+.76*(.74*(x-x0)/bw+.26*(y-top)/(bottom-top)));
+  },1317,.5);
+  function done(){ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(F,0,0)}
+  if(!animate){done();return}
+  // reveal: a low-res mask that the gun fills in as it travels each pass, alternating direction
+  var q=.125,M=document.createElement('canvas');M.width=Math.ceil(w*q);M.height=Math.ceil(h*q);
+  var mk=M.getContext('2d'),PASS=520,LAG=230,t0=performance.now(),at=strokes.map(function(){return 0});
+  var total=LAG*(passes-1)+PASS,FADE=260;
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+  function frame(now){
+    var t=now-t0;
+    strokes.forEach(function(st,i){
+      var p=ease(Math.min(1,Math.max(0,(t-i*LAG)/PASS)));
+      if(p<=at[i])return;
+      var back=i%2===1,len=Math.hypot(st.x2-st.x1,st.y2-st.y1),steps=Math.ceil((p-at[i])*len/(st.s*.3));
+      for(var k=1;k<=steps;k++){
+        var u=at[i]+(p-at[i])*k/steps;if(back)u=1-u;
+        var x=(st.x1+(st.x2-st.x1)*u)*q,y=(st.y1+(st.y2-st.y1)*u)*q,r=st.s*2.6*q;
+        var g=mk.createRadialGradient(x,y,0,x,y,r);
+        g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(.5,'rgba(0,0,0,.28)');g.addColorStop(1,'rgba(0,0,0,0)');
+        mk.fillStyle=g;mk.fillRect(x-r,y-r,r*2,r*2);
+      }
+      at[i]=p;
+    });
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ctx.drawImage(F,0,0);
+    ctx.globalCompositeOperation='destination-in';
+    ctx.drawImage(M,0,0,cv.width,cv.height);
+    if(t>total){ // settle into the full picture
+      ctx.globalCompositeOperation='source-over';ctx.globalAlpha=Math.min(1,(t-total)/FADE);
+      ctx.drawImage(F,0,0);ctx.globalAlpha=1;
+    }
+    if(t<total+FADE)raf=requestAnimationFrame(frame);else done();
+  }
+  raf=requestAnimationFrame(frame);
+}
+function start(){
+  swatches();
+  hero(!still&&!played);played=true;
+  root.classList.add('ready');
+}
+var fonts=document.fonts&&document.fonts.load?Promise.all([document.fonts.load('700 100px Poppins','1317'),document.fonts.ready]):Promise.resolve();
+var go=false;function once(){if(go)return;go=true;try{start()}catch(e){root.classList.add('ready')}}
+fonts.then(once,once);setTimeout(once,1800);
+var rt=0,lastW=innerWidth;
+addEventListener('resize',function(){
+  if(innerWidth===lastW)return;lastW=innerWidth;
+  clearTimeout(rt);rt=setTimeout(function(){if(go){swatches();hero(false)}},160);
+});
 })();
 </script>
 </body>
